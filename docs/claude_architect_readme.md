@@ -65,6 +65,29 @@ Note: the guide lists streaming, rate limits, pricing, prompt caching detail, cl
 
 <!-- EXAM-GUIDE-COVERAGE:END -->
 
+<!-- SCORE-REPORT-GAPS:START -->
+## Score-report gap audit (second attempt)
+
+Every objective on the second score report is covered by the bank; the low percentages reflect scenario wording, not missing topics. A keyword and read-through audit found six areas with no dedicated question or only a single one, so ids 346-360 were added. CLI flags (`--max-turns`, `--max-budget-usd`, `--permission-mode`, `--allowedTools`) were checked against the Claude Code CLI reference; the two budget and turn flags apply to print mode only.
+
+| Score-report objective | New practice question IDs |
+|---|---|
+| CI/CD invocations: non-interactive flags, permission modes, cost and turn limits | 346, 347 |
+| Review configuration: project standards, restricted tools, structured output | 348 |
+| Structured output method by required strictness (tool use vs prompt vs prefill) | 349, 350 |
+| Structured output truncation: split into scoped calls and merge | 351 |
+| Test generation quality: existing tests, fixtures, meaningful-test criteria | 352 |
+| Multi-agent orchestration pattern selection | 353 |
+| Human review routing by field-level confidence and document characteristics | 354 |
+| Built-in tool selection (Glob, Grep, Bash) | 355 |
+| State persistence and resumption for pipelines | 356 |
+| Synthesis that preserves source-level uncertainty | 357 |
+| Subagent prompts carrying all findings and source metadata | 358 |
+| Configuration mechanism selection (permissions, rules, Skills, CLAUDE.md) | 359 |
+| `context: fork` for isolated commands and skills | 360 |
+<!-- SCORE-REPORT-GAPS:END -->
+
+
 ## Consolidated Mind Map
 
 ```text
@@ -128,6 +151,11 @@ CLAUDE ARCHITECT — FOUNDATIONS
 | Evals & temperature | grader · judge · temperature · tests | code · first · binary · low | Code graders first, then an LLM judge (distinct model, binary or 1-3 scale, reasoning before score), then human calibration. Low temperature for extraction/evals, 0.8-1.0 for creative. | Trap: Judge grades its own output on a 1-10 scale |
 | MCP client & testing | MCP · client · test · stdio | initialize · list_tools · Inspector · stderr | Client = SDK + transport + initialize → list_tools → call_tool loop. Test with MCP Inspector or in-memory client/server; never print() to stdout on stdio servers. | Trap: Debug with print() on stdout |
 | 4Ds & safe agents | delegate · describe · discern · diligence | Delegation · Description · Discernment · Diligence | Delegation decides whether AI is used, Description communicates, Discernment evaluates outputs (looping back to Description), Diligence covers transparency and accountability. Computer use and env inspection: sandbox, read-only first. | Trap: Ship AI output unreviewed and undisclosed |
+| ◆ CI runaway limits | nightly · loop · bill · headless | print · max-turns · max-budget · allowedTools | Unattended runs need limits enforced by the CLI, not the model: -p with --max-turns and --max-budget-usd (print mode), a job timeout, and an explicit --allowedTools allow-list instead of skipping permission checks. | Trap: a CLAUDE.md line saying 'stop after ten steps', or --dangerously-skip-permissions |
+| ◆ CI review configuration | PR · standards · read-only · inline | CLAUDE.md · read-only · json · schema | Standards load from the repository CLAUDE.md, read-only tools stop file changes, and --output-format json with --json-schema gives findings a script can post as inline comments. | Trap: prose output parsed with a regex, or letting the run post comments with a write token |
+| ◆ Output method vs strictness | schema · prefill · prompt · strict | tool_use · schema · prompt · proportionate | Strict downstream schema: tool use with a JSON schema (force it with tool_choice). Prefill only steers the opening of a reply and prompt formatting is probabilistic; light human-read formatting can use a prompt with one example. Schemas give shape, not meaning. | Trap: prefill an opening brace and call it guaranteed JSON |
+| ◆ Truncated structured output | cut-off · max_tokens · array · large | split · scoped · calls · merge | stop_reason max_tokens on a large review means the task is too big for one response: split into smaller scoped calls and merge the structures in code instead of raising max_tokens or accepting a partial array. | Trap: raise max_tokens to the maximum and keep one large call |
+| ◆ Which mechanism for which guidance | never · file-type · occasional · style | deny · paths · Skill · CLAUDE.md | Must-never access: permissions deny or hook. File-type conventions: path-scoped rule. Occasional procedure: Skill (context: fork to isolate verbose runs). Always-on team standards: CLAUDE.md. | Trap: put everything in CLAUDE.md, or everything in hooks |
 
 ## How to use this map
 
@@ -139,8 +167,8 @@ CLAUDE ARCHITECT — FOUNDATIONS
 ## Source coverage
 
 - Question bank: `questionBank_claude_architect.js`
-- Questions in source bank: **337**
-- Consolidated recall cards: **32**
+- Questions in source bank: **352**
+- Consolidated recall cards: **37**
 - Recall cards are representative study aids derived from the supplied question bank, not an official exam blueprint.
 
 ---
@@ -150,7 +178,7 @@ CLAUDE ARCHITECT — FOUNDATIONS
 **Exam facts:** 60 items · 4 scenarios drawn from a bank of 6 · 120 min · pass = scaled **720 / 1000** · $125 · valid 12 months.
 The exam rewards **judgment about tradeoffs**: pick the *proportionate, root-cause* fix, and prefer **deterministic enforcement** over hopeful prompting.
 
-**Practice simulator coverage:** expanded to 337 curated questions (204 core + 40 API/SDK/MCP recall + 21 CI/CD onboarding and repo config + 57 score-report revision; 17 paraphrase duplicates removed in total; their ids are intentionally unused so every other id stays stable; 23 exam-guide questions added as ids 322+) plus a refreshed 100-question priority set (`hotsQuestions`). The Hot 100 follows the official blueprint: Agentic Architecture 27, Tool Design & MCP 18, Claude Code 20, Prompt & Structured Output 20, and Context & Reliability 15. This is a preparation bank, not a representation of the live exam item count.
+**Practice simulator coverage:** expanded to 352 curated questions (204 core + 40 API/SDK/MCP recall + 21 CI/CD onboarding and repo config + 57 score-report revision + 15 second-score-report gap questions; 17 paraphrase duplicates removed in total; their ids are intentionally unused so every other id stays stable; 23 exam-guide questions added as ids 322+) plus a refreshed 100-question priority set (`hotsQuestions`). The Hot 100 follows the official blueprint: Agentic Architecture 27, Tool Design & MCP 18, Claude Code 20, Prompt & Structured Output 20, and Context & Reliability 15. This is a preparation bank, not a representation of the live exam item count.
 
 | # | Domain | Weight |
 | - | ------ | ------ |
@@ -704,9 +732,9 @@ Fine-tuning · API auth/billing · MCP hosting/infra · Claude internals · RLHF
 
 ## Practice bank and simulator files
 
-- `questionBank_claude_architect.js` contains 337 multiple-choice questions with stable zero-based IDs (ids 37, 152, 164, 171, 187, 299, 307 and 308 were removed as duplicates and are not reused), difficulty, official blueprint category, four options, answer index, and rationale.
+- `questionBank_claude_architect.js` contains 352 multiple-choice questions with stable zero-based IDs (ids 37, 152, 164, 171, 187, 299, 307 and 308 were removed as duplicates and are not reused), difficulty, official blueprint category, four options, answer index, and rationale.
 - `hotsQuestions` contains 100 unique zero-based indices, weighted to the five official domains and ordered by priority. Keep these as array indices; if the bank is reordered, regenerate the list.
 - `claude_architect_detailed_one_pager.png` is the companion visual quick reference for the five domains, scenario patterns, and root-cause fixes.
-- The exam guide states 60 live exam items, four scenarios selected from a bank of six, 120 minutes, and a scaled passing score of 720/1000. The 337-question bank is supplemental practice content.
+- The exam guide states 60 live exam items, four scenarios selected from a bank of six, 120 minutes, and a scaled passing score of 720/1000. The 352-question bank is supplemental practice content.
 
 **Preparation approach:** prioritize the Hot 100, explain why each distractor is wrong, and practice selecting the smallest deterministic fix that addresses the actual failure. Then complete all remaining questions and review scenario-based questions by domain. The current official exam guide remains authoritative if exam details change.

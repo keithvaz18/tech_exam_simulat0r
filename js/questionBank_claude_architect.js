@@ -4720,12 +4720,222 @@ const questionBank = [
     ],
     "answer": 3,
     "explanation": "Different content types read best in different formats, so uniform conversion loses clarity."
+  },
+  {
+    "id": 346,
+    "difficulty": "hard",
+    "category": "claude-code",
+    "question": "A nightly CI job runs Claude Code headless to review a repository. One run looped for hours and produced an unexpectedly large bill. Which configuration best prevents runaway executions?",
+    "options": [
+      "Add a line to CLAUDE.md telling Claude to stop after about ten steps",
+      "Run the job in interactive mode so an engineer can watch it and stop it",
+      "Switch to a permissive permission mode so the run never pauses for approval",
+      "Run in print mode with a --max-turns cap and a --max-budget-usd cap, plus a job-level timeout, so a stuck run stops with an error"
+    ],
+    "answer": 3,
+    "explanation": "Turn and spend limits are enforced by the CLI itself, whatever the model does, and both apply to non-interactive print mode. A CLAUDE.md instruction is advisory, and removing approvals makes a runaway run more dangerous, not safer."
+  },
+  {
+    "id": 347,
+    "difficulty": "medium",
+    "category": "claude-code",
+    "question": "An unattended PR-review job hangs at its first permission prompt because nobody is there to answer. What is the safest way to let it proceed?",
+    "options": [
+      "Pass --dangerously-skip-permissions on a runner that holds write credentials",
+      "Pre-approve only the read-only tools the review needs with --allowedTools, and keep permission checks on for everything else",
+      "Drop the -p flag so the job can prompt a human in the terminal",
+      "Pipe 'yes' into the process so every prompt is answered automatically"
+    ],
+    "answer": 1,
+    "explanation": "Unattended runs need an explicit allow-list so only the intended tools execute. Skipping every permission check, or auto-answering prompts, grants far more than a read-only review requires."
+  },
+  {
+    "id": 348,
+    "difficulty": "hard",
+    "category": "claude-code",
+    "question": "A CI job reviews each pull request. It must apply the team's coding standards, must not be able to modify files, and must output findings that a script can post as inline comments. Which configuration meets all three?",
+    "options": [
+      "Keep the standards in the repository CLAUDE.md, restrict the run to read-only tools, and request --output-format json with a --json-schema describing the findings",
+      "Paste the standards into every PR description, allow all tools, and parse the prose the model returns",
+      "Allow all tools and let Claude post the comments itself through a Bash call that uses a write-scoped token",
+      "Describe the desired JSON in the prompt and rely on a regular expression to extract the findings"
+    ],
+    "answer": 0,
+    "explanation": "Project standards load from CLAUDE.md, tool restriction removes the ability to change files, and a JSON schema makes the output machine-parseable. The alternatives leave at least one requirement to model discretion."
+  },
+  {
+    "id": 349,
+    "difficulty": "medium",
+    "category": "prompt-structured-output",
+    "question": "A pipeline must guarantee that every response conforms to a JSON schema. The team compares three options: asking for JSON in the prompt, prefilling the assistant turn with an opening brace, and tool use with a JSON schema. Which is most reliable?",
+    "options": [
+      "Prompt-based formatting with several example outputs",
+      "Prefilling the assistant turn so the reply starts as JSON",
+      "Tool use with a JSON schema, forcing the tool with tool_choice where a call must always happen",
+      "Asking for JSON and repairing the output with a regular expression"
+    ],
+    "answer": 2,
+    "explanation": "A tool input schema is the strongest compliance mechanism for structure. Prompt instructions are probabilistic, and prefill only steers how a reply begins without enforcing any schema. Schemas still guarantee shape, not semantics."
+  },
+  {
+    "id": 350,
+    "difficulty": "medium",
+    "category": "prompt-structured-output",
+    "question": "An internal tool produces a short free-text summary with three bullet points for a team channel. Occasional formatting variation is acceptable. Which output method is proportionate?",
+    "options": [
+      "A forced tool call with a full JSON schema and retries on every field",
+      "Prompt-based format instructions with one example, since strict schema compliance is not required here",
+      "A fine-tuned model trained only to emit this layout",
+      "A custom parser that rejects any response that differs by a single character"
+    ],
+    "answer": 1,
+    "explanation": "Method choice follows the required strictness. Strict schema enforcement is justified when downstream code depends on the structure, not for a human-read summary."
+  },
+  {
+    "id": 351,
+    "difficulty": "hard",
+    "category": "prompt-structured-output",
+    "question": "A review of a 60-file change returns a JSON findings array that is cut off mid-object, and stop_reason is max_tokens. Which fix is best?",
+    "options": [
+      "Split the review into smaller scoped calls, such as per module or file group, each returning its own structure, and merge the results in code",
+      "Raise max_tokens to the model maximum for every call and keep one large request",
+      "Ask the model to write shorter findings and accept the array as it arrives",
+      "Parse whatever valid objects appear before the cut and ignore the rest"
+    ],
+    "answer": 0,
+    "explanation": "Truncation means the task is too large for one response. Scoping calls keeps each output complete and lets code merge the pieces, whereas accepting partial arrays silently drops findings."
+  },
+  {
+    "id": 352,
+    "difficulty": "medium",
+    "category": "claude-code",
+    "question": "Claude Code generates unit tests that all pass but mostly assert that a function returns without raising. Which change most improves test quality?",
+    "options": [
+      "Ask for twice as many tests so coverage numbers rise",
+      "Tell it to write better tests without further detail",
+      "Provide the existing test files and fixture conventions as context and state criteria for meaningful tests, covering behaviour, edge cases and failure paths",
+      "Require 100% line coverage as the only acceptance criterion"
+    ],
+    "answer": 2,
+    "explanation": "Existing tests and fixtures show the project's conventions, and explicit criteria separate behavioural tests from trivial assertions. Line coverage alone can be met with weak tests."
+  },
+  {
+    "id": 353,
+    "difficulty": "hard",
+    "category": "agentic-architecture",
+    "question": "A research product must cover six independent sub-topics within two minutes, but a sequential pipeline takes nine. A failure in one sub-topic must not lose the others. Which structure fits?",
+    "options": [
+      "Keep the sequential chain and shorten each prompt",
+      "One agent given every tool and asked to cover all six topics in a single pass",
+      "Peer agents that message each other directly with no coordinator",
+      "A coordinator that runs parallel subagents, one per sub-topic, handles each failure locally, and checks coverage before synthesising"
+    ],
+    "answer": 3,
+    "explanation": "Independent branches suit parallel workers under a coordinator, which also owns coverage and error handling. A sequential chain cannot meet the latency target, and peer messaging loses central visibility."
+  },
+  {
+    "id": 354,
+    "difficulty": "hard",
+    "category": "context-reliability",
+    "question": "An extraction system reports 98% accuracy overall and reviews a random 5% of outputs. An audit finds errors concentrated in handwritten scans and in the total field. How should review be routed?",
+    "options": [
+      "Raise the random sample to 20% of all documents",
+      "Send every document to human review",
+      "Trust the aggregate figure and keep random sampling",
+      "Route by calibrated field-level confidence and document characteristics, such as handwritten scans and ambiguous fields, and track accuracy per segment"
+    ],
+    "answer": 3,
+    "explanation": "Aggregate accuracy hides weak segments. Targeting review at risky document types and low-confidence fields finds errors efficiently and shows where the system is unreliable."
+  },
+  {
+    "id": 355,
+    "difficulty": "medium",
+    "category": "tool-design-mcp",
+    "question": "During codebase exploration an agent must find every file matching *.config.ts, locate where a specific error message is raised, and see recent commits touching one directory. Which built-in tools fit?",
+    "options": [
+      "Grep for all three, since it searches everything",
+      "Glob for the filename pattern, Grep for the error string, and Bash for the git history command",
+      "Read every file in the repository and scan them",
+      "Bash with find and grep for all three, avoiding the dedicated tools"
+    ],
+    "answer": 1,
+    "explanation": "Choose the tool by the nature of the operation: Glob matches paths, Grep searches contents and Bash runs commands such as git. Reading everything wastes context."
+  },
+  {
+    "id": 356,
+    "difficulty": "hard",
+    "category": "context-reliability",
+    "question": "A five-stage document pipeline crashes at stage four, and the restart repeats stages one to three at full cost. Which design fixes this?",
+    "options": [
+      "Write each stage's structured output to a state store when it completes, and on restart load it and resume at the first incomplete stage",
+      "Rely on the conversation history to remember what was done",
+      "Re-run everything but compress the prompts to reduce cost",
+      "Put a one-line summary of progress in the system prompt and re-run from stage one"
+    ],
+    "answer": 0,
+    "explanation": "Durable stage-level state lets a restart skip completed work without losing findings. History and free-text summaries are not reliable records of completed side effects."
+  },
+  {
+    "id": 357,
+    "difficulty": "hard",
+    "category": "context-reliability",
+    "question": "Two credible sources report different market-size figures for the same year, and the synthesis agent keeps outputting a single confident number. What should it do instead?",
+    "options": [
+      "Average the two figures and present the result as fact",
+      "Use the more recent source and omit the other",
+      "Present both values with attribution, dates and methodology, and flag the conflict rather than collapsing it",
+      "Drop the figure from the report because the sources disagree"
+    ],
+    "answer": 2,
+    "explanation": "Synthesis should preserve source-level uncertainty and distinguish well-established findings from contested ones. Averaging or silent selection manufactures false confidence."
+  },
+  {
+    "id": 358,
+    "difficulty": "medium",
+    "category": "agentic-architecture",
+    "question": "A coordinator tells a verification subagent: 'Check the claims in the earlier report.' The subagent returns nothing useful. What is the most likely fix?",
+    "options": [
+      "Assume the subagent can read the coordinator's conversation history",
+      "Include the claims, supporting data and source metadata directly in the subagent's prompt, since it does not inherit the coordinator's context",
+      "Give it a broader tool set so it can search for the report itself",
+      "Ask it to try again with the same one-line instruction"
+    ],
+    "answer": 1,
+    "explanation": "Subagents start with fresh context, so everything needed for the task, including findings and source metadata, must be passed explicitly."
+  },
+  {
+    "id": 359,
+    "difficulty": "hard",
+    "category": "claude-code",
+    "question": "A team has four guidance items: never read .env files; conventions that apply only to test files; an occasional release checklist; and general team coding style. Which mapping is correct?",
+    "options": [
+      "A deny permission rule, a path-scoped rule, a Skill, and CLAUDE.md respectively",
+      "CLAUDE.md for all four, so everything stays in one place",
+      "Hooks for all four, since hooks are the strongest mechanism",
+      "Skills for all four, so each loads only when relevant"
+    ],
+    "answer": 0,
+    "explanation": "Match the mechanism to the guidance: must-never access is a permission rule, file-type conventions are path-scoped, occasional procedures are Skills, and always-on standards belong in CLAUDE.md."
+  },
+  {
+    "id": 360,
+    "difficulty": "medium",
+    "category": "claude-code",
+    "question": "A custom slash command runs a long exploratory analysis whose intermediate file reads clutter the session and bias later work. Which setting addresses this?",
+    "options": [
+      "Restrict allowed-tools to read-only tools",
+      "Move the command to the user-level commands directory",
+      "Set context: fork in the command or skill frontmatter so it runs in an isolated subagent context and returns a summary",
+      "Rename the command so it is not invoked automatically"
+    ],
+    "answer": 2,
+    "explanation": "context: fork runs the command in an isolated subagent context, keeping intermediate output out of the main session. Tool restrictions and file location do not isolate context."
   }
 ];
 
 // --- TOP 100 INTERVIEW INDICES ---
 // ZERO-BASED ARRAY INDICES (not question IDs), priority ordered.
-// 337-question bank. First 20 are MUST-KNOW; remaining items are weighted by the official exam blueprint.
+// 352-question bank. First 20 are MUST-KNOW; remaining items are weighted by the official exam blueprint.
 const hotsQuestions = [
     // TIER 1 - MUST KNOW
     108, // agentic-architecture

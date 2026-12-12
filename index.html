@@ -1660,7 +1660,14 @@ const claudeArchitectKeywords = [
 {word:"Interview Pattern", freq:3, domain:"ca-prompt", desc:"Have Claude ask design questions (invalidation, failure modes) before implementing in unfamiliar domains"},
 {word:"Coverage Annotations", freq:3, domain:"ca-context", desc:"Mark which findings are well supported and which areas have gaps from unavailable sources"},
 {word:"Scratchpad Files", freq:3, domain:"ca-context", desc:"Persist findings across context limits"},
-{word:"Content-Type Rendering", freq:2, domain:"ca-context", desc:"Tables for financial data, prose for news, structured lists for technical findings"},
+{word:"Content Type", freq:2, domain:"ca-context", desc:"Tables for financial data, prose for news, structured lists for technical findings"},
+{word:"max-turns", freq:4, domain:"ca-code", desc:"CI runaway limits: --max-turns and --max-budget-usd cap print-mode runs"},
+{word:"allowedTools", freq:3, domain:"ca-code", desc:"Unattended runs: pre-approve only the tools needed instead of skipping permissions"},
+{word:"Prefill", freq:3, domain:"ca-prompt", desc:"Steers how a reply starts but enforces no schema; tool use is the strict option"},
+{word:"Scoped Calls", freq:3, domain:"ca-prompt", desc:"Split truncated large outputs into smaller scoped calls and merge in code"},
+{word:"Meaningful Tests", freq:3, domain:"ca-code", desc:"Give existing tests and fixtures plus criteria that rule out trivial assertions"},
+{word:"Field-Level Confidence", freq:3, domain:"ca-context", desc:"Route review by field confidence and document type, not random sampling"},
+{word:"context: fork", freq:4, domain:"ca-code", desc:"Run verbose skills and commands in an isolated subagent context"},
 ];
 
 const claudeDeveloperKeywords = [
