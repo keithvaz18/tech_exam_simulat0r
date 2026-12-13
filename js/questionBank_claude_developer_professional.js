@@ -1,4 +1,4 @@
-/* CLAUDE CERTIFIED DEVELOPER — PROFESSIONAL (CCDV-P) — 175 professional-level practice MCQs. */
+/* CLAUDE CERTIFIED DEVELOPER — PROFESSIONAL (CCDV-P) — 225 professional-level practice MCQs. */
 const questionBank = [
   {
     "id": 1,
@@ -2449,5 +2449,705 @@ const questionBank = [
     ],
     "answer": 3,
     "explanation": "Unattended agents need bounded autonomy, durable progress and clear notification and escalation paths."
+  },
+  {
+    "id": 178,
+    "difficulty": "hard",
+    "category": "security-safety-and-evaluation",
+    "question": "An agent platform team is preparing a weekly reliability review. About 2% of millions of daily agent traces fail and random reading shows no pattern. What works best?",
+    "options": [
+      "Read the latest 100 traces",
+      "Group failures into cohorts by prompt version, model, tool and tenant, then sample inside the worst",
+      "Raise uniform sampling slightly",
+      "Ask the model to explain all failures at once"
+    ],
+    "answer": 1,
+    "explanation": "Aggregate first, then sample within cohorts."
+  },
+  {
+    "id": 179,
+    "difficulty": "hard",
+    "category": "security-safety-and-evaluation",
+    "question": "Support leads report money going out incorrectly an hour after a release, and the cause is not yet known. A new prompt is issuing wrong refunds in production. What comes first?",
+    "options": [
+      "Find the root cause before changing anything",
+      "Collect more samples for significance",
+      "Roll back or use the kill switch, then communicate and diagnose",
+      "Edit the prompt live without versioning"
+    ],
+    "answer": 2,
+    "explanation": "Stop the harm first, then learn from it."
+  },
+  {
+    "id": 180,
+    "difficulty": "hard",
+    "category": "security-safety-and-evaluation",
+    "question": "A long-running research agent's bill tripled after a well-meant context fix. Clearing old tool results on every turn makes prompt-cache hits collapse. What is better?",
+    "options": [
+      "Disable caching",
+      "Never clear and raise max_tokens",
+      "Edit the system prompt each turn",
+      "Clear in larger, less frequent batches and keep durable facts in code-owned state"
+    ],
+    "answer": 3,
+    "explanation": "Changing earlier content invalidates the cached prefix from that point."
+  },
+  {
+    "id": 181,
+    "difficulty": "hard",
+    "category": "claude-api-mechanics-and-integration",
+    "question": "Your support product and finance's overnight job use the same API workspace. Chat gets 429s whenever a nightly bulk job runs on shared limits. Best design?",
+    "options": [
+      "Retry chat more often",
+      "Move bulk work to the Batch API or a separate workspace and cap concurrency",
+      "Raise max_tokens on the job",
+      "Remove backoff"
+    ],
+    "answer": 1,
+    "explanation": "Isolate workloads."
+  },
+  {
+    "id": 182,
+    "difficulty": "hard",
+    "category": "claude-api-mechanics-and-integration",
+    "question": "Your agents depend on a tool server that another team deploys on its own schedule. A remote MCP tool schema changes in a minor release and agents fail. What would have prevented it?",
+    "options": [
+      "Versioned schemas, contract tests and staged rollout with pinning",
+      "Disabling argument validation",
+      "Letting agents adapt at runtime",
+      "A chat announcement"
+    ],
+    "answer": 0,
+    "explanation": "Tool definitions are an API contract."
+  },
+  {
+    "id": 183,
+    "difficulty": "hard",
+    "category": "prompt-context-and-output-handling",
+    "question": "A B2B customer files a security ticket during a pilot. A multi-tenant RAG assistant shows another tenant's snippet. What is the fix?",
+    "options": [
+      "Tell the model not to reveal it",
+      "Keyword-filter the answer",
+      "Retrieve fewer chunks",
+      "Enforce tenant and user filters in the retrieval query"
+    ],
+    "answer": 3,
+    "explanation": "Authorise before text reaches the model."
+  },
+  {
+    "id": 184,
+    "difficulty": "hard",
+    "category": "security-safety-and-evaluation",
+    "question": "An on-call engineer cannot find a trace for yesterday's most expensive failure. 1% head-based sampling misses rare costly failures. Better policy?",
+    "options": [
+      "5% uniform sampling",
+      "First request per session",
+      "Tail-based sampling keeping error, slow, expensive and low-score traces",
+      "Trace only nothing successful"
+    ],
+    "answer": 2,
+    "explanation": "Decide after the trace completes."
+  },
+  {
+    "id": 185,
+    "difficulty": "hard",
+    "category": "security-safety-and-evaluation",
+    "question": "Offline scores improved for a new prompt, but leadership is wary after a past regression. How can live quality be measured without exposing users to an untested change?",
+    "options": [
+      "Ship and read tickets",
+      "Shadow mirrored traffic, score samples, then canary with rollback gates",
+      "Use only the golden set",
+      "Let the model rate itself"
+    ],
+    "answer": 1,
+    "explanation": "Real traffic, no user exposure."
+  },
+  {
+    "id": 186,
+    "difficulty": "hard",
+    "category": "software-engineering-and-application-design",
+    "question": "One customer's batch of uploads last week consumed most of the month's budget. Finance needs predictable cost per tenant and protection from spikes. Build what?",
+    "options": [
+      "A gateway with per-tenant attribution, budgets and rate limits",
+      "Monthly self-estimates",
+      "One key and read the invoice",
+      "A low global max_tokens"
+    ],
+    "answer": 0,
+    "explanation": "Attribute and enforce at point of use."
+  },
+  {
+    "id": 187,
+    "difficulty": "hard",
+    "category": "claude-api-mechanics-and-integration",
+    "question": "Users abandon an agent that answers correctly but slowly. p95 latency is seven independent sequential tool calls. What helps most?",
+    "options": [
+      "Raise max_tokens",
+      "Sleep between calls",
+      "Disable streaming",
+      "Run them as parallel tool calls and return all results in one message"
+    ],
+    "answer": 3,
+    "explanation": "Removes serial round trips."
+  },
+  {
+    "id": 188,
+    "difficulty": "hard",
+    "category": "security-safety-and-evaluation",
+    "question": "A security review asks for proof, not assurances, about an autonomous pipeline. A CI agent must never push to protected branches, even under injection. What guarantees it?",
+    "options": [
+      "A CLAUDE.md rule",
+      "A repeated system prompt",
+      "Deny rule or hook plus credentials without push rights",
+      "Asking the model to double-check"
+    ],
+    "answer": 2,
+    "explanation": "Deterministic and least privilege."
+  },
+  {
+    "id": 189,
+    "difficulty": "hard",
+    "category": "claude-code-engineering-workflows",
+    "question": "A migration is split across several agents to meet a deadline. Parallel coding agents keep causing merge conflicts. Which strategy?",
+    "options": [
+      "One shared directory",
+      "Split by module, one worktree and branch each, then integrate and test",
+      "Prompt them to be careful",
+      "One branch without worktrees"
+    ],
+    "answer": 1,
+    "explanation": "Isolation plus an integration step."
+  },
+  {
+    "id": 190,
+    "difficulty": "hard",
+    "category": "claude-code-engineering-workflows",
+    "question": "Two weeks after launch, engineers have started ignoring the review bot. Developers dismiss many AI review comments. Which rollout builds trust?",
+    "options": [
+      "Shadow mode, measure precision per category, gate only high precision",
+      "Block on all findings",
+      "Hide results",
+      "Produce more comments"
+    ],
+    "answer": 0,
+    "explanation": "Calibrate before enforcing."
+  },
+  {
+    "id": 191,
+    "difficulty": "medium",
+    "category": "claude-code-engineering-workflows",
+    "question": "Developers must not be able to override secret-file denials and MCP allowlists. Mechanism?",
+    "options": [
+      "Committed project settings",
+      "A wiki page",
+      "User settings template",
+      "Managed settings"
+    ],
+    "answer": 3,
+    "explanation": "Only the managed layer cannot be overridden."
+  },
+  {
+    "id": 192,
+    "difficulty": "medium",
+    "category": "agents-and-workflow-implementation",
+    "question": "A custom subagent must stop after eight turns and return partial work. What implements this?",
+    "options": [
+      "budget_tokens: 8",
+      "maxTurns: 8 in its definition",
+      "--max-budget-usd 8",
+      "A prompt line"
+    ],
+    "answer": 1,
+    "explanation": "Output is marked partial and can be resumed."
+  },
+  {
+    "id": 193,
+    "difficulty": "medium",
+    "category": "claude-code-engineering-workflows",
+    "question": "A read-only subagent lists Read, Grep, Glob and Bash, yet files change. Fix?",
+    "options": [
+      "Remove Bash or block writes with a deny rule or hook",
+      "Disallow only Write and Edit",
+      "Set effort low",
+      "Use permissionMode default"
+    ],
+    "answer": 0,
+    "explanation": "The shell can write files."
+  },
+  {
+    "id": 194,
+    "difficulty": "medium",
+    "category": "claude-code-engineering-workflows",
+    "question": "An unattended run stalls because a permission host never answers. Which option?",
+    "options": [
+      "--bare",
+      "--max-turns 1",
+      "A longer job timeout",
+      "--permission-prompts none"
+    ],
+    "answer": 3,
+    "explanation": "Would-be prompts are denied."
+  },
+  {
+    "id": 195,
+    "difficulty": "medium",
+    "category": "security-safety-and-evaluation",
+    "question": "CI runs must not leave resumable transcripts on the build machine. Which flag?",
+    "options": [
+      "--bare",
+      "--fork-session",
+      "--no-session-persistence",
+      "--max-turns 1"
+    ],
+    "answer": 2,
+    "explanation": "Sessions are not saved in print mode."
+  },
+  {
+    "id": 196,
+    "difficulty": "medium",
+    "category": "claude-api-mechanics-and-integration",
+    "question": "A non-interactive run should switch models automatically when the primary is overloaded. Which option?",
+    "options": [
+      "--effort max",
+      "--fallback-model",
+      "--bare",
+      "Two names in --model"
+    ],
+    "answer": 1,
+    "explanation": "Fallbacks are tried in order."
+  },
+  {
+    "id": 197,
+    "difficulty": "hard",
+    "category": "agents-and-workflow-implementation",
+    "question": "A customer complains that an agent booked something they had ruled out at the start. A compaction summary dropped a verified customer constraint. Where should such facts live?",
+    "options": [
+      "Code-owned state re-injected each request",
+      "A longer summary prompt",
+      "The oldest messages",
+      "The temperature setting"
+    ],
+    "answer": 0,
+    "explanation": "Summaries are lossy."
+  },
+  {
+    "id": 198,
+    "difficulty": "medium",
+    "category": "prompt-context-and-output-handling",
+    "question": "Editing the system prompt mid-session drops cache reads to zero. What is cache-safe?",
+    "options": [
+      "Rewrite the system prompt each turn",
+      "Reorder tools",
+      "Put a timestamp first",
+      "Append the instruction as a later message"
+    ],
+    "answer": 3,
+    "explanation": "The cached prefix stays unchanged."
+  },
+  {
+    "id": 199,
+    "difficulty": "medium",
+    "category": "agents-and-workflow-implementation",
+    "question": "Long-running sessions must survive a model upgrade. Which approach?",
+    "options": [
+      "Switch all at once",
+      "Discard state",
+      "Keep in-flight sessions pinned and version their state; new sessions use the new model",
+      "Keep only final answers"
+    ],
+    "answer": 2,
+    "explanation": "Old and new coexist safely."
+  },
+  {
+    "id": 200,
+    "difficulty": "medium",
+    "category": "claude-api-mechanics-and-integration",
+    "question": "A service wants to pace requests before hitting 429. What should it use?",
+    "options": [
+      "A fixed one-second sleep",
+      "Rate-limit response headers and usage tracking",
+      "The model's estimate",
+      "The 413 status"
+    ],
+    "answer": 1,
+    "explanation": "Headers report remaining capacity."
+  },
+  {
+    "id": 201,
+    "difficulty": "hard",
+    "category": "security-safety-and-evaluation",
+    "question": "Finance flags a jump that no release note explains. Cost per request rose 40% with flat traffic. What finds the driver fastest?",
+    "options": [
+      "Break tokens down by tenant, feature, prompt version and cache reads",
+      "Compare monthly invoices",
+      "Downgrade every route",
+      "Watch latency only"
+    ],
+    "answer": 0,
+    "explanation": "Segment to find the changed cohort."
+  },
+  {
+    "id": 202,
+    "difficulty": "hard",
+    "category": "software-engineering-and-application-design",
+    "question": "A provider status page confirms elevated errors during your peak hour. Sustained 529 errors hit an agent service. Best mitigation?",
+    "options": [
+      "Tight retry loop",
+      "Raise max_tokens",
+      "Turn off logging",
+      "Circuit breaker to a fallback, with graceful degradation"
+    ],
+    "answer": 3,
+    "explanation": "Avoid adding load."
+  },
+  {
+    "id": 203,
+    "difficulty": "hard",
+    "category": "security-safety-and-evaluation",
+    "question": "A spend alert fires at 2 a.m. One tenant's runaway loop is burning budget. Fastest safe action?",
+    "options": [
+      "Wait for the invoice",
+      "Rotate every key",
+      "Trigger that tenant's budget kill switch, then investigate",
+      "Ask the agent to stop"
+    ],
+    "answer": 2,
+    "explanation": "It limits the blast radius."
+  },
+  {
+    "id": 204,
+    "difficulty": "hard",
+    "category": "software-engineering-and-application-design",
+    "question": "A cost-saving change shipped last sprint. Quality complaints rise after adding a small/large model router. Check first?",
+    "options": [
+      "Temperature",
+      "The misroute rate on labelled data",
+      "Large model price",
+      "Streaming"
+    ],
+    "answer": 1,
+    "explanation": "Routing depends on accurate difficulty prediction."
+  },
+  {
+    "id": 205,
+    "difficulty": "hard",
+    "category": "claude-api-mechanics-and-integration",
+    "question": "A document assistant feels sluggish before any text appears. A 60,000-token prefix and short question give slow first tokens. Fix?",
+    "options": [
+      "Cache the stable prefix, question last, and stream",
+      "Question first",
+      "Disable caching",
+      "Temperature zero"
+    ],
+    "answer": 0,
+    "explanation": "Cached input is not reprocessed."
+  },
+  {
+    "id": 206,
+    "difficulty": "medium",
+    "category": "claude-api-mechanics-and-integration",
+    "question": "A routing step on maximum effort misses latency and cost targets while accuracy has headroom. Change?",
+    "options": [
+      "Raise effort",
+      "Add retries",
+      "Move the step to the system prompt",
+      "Lower effort or tier and re-run evals"
+    ],
+    "answer": 3,
+    "explanation": "Trade unused quality for speed and cost."
+  },
+  {
+    "id": 207,
+    "difficulty": "medium",
+    "category": "claude-code-engineering-workflows",
+    "question": "Engineers must install only vetted plugins and skills. Approach?",
+    "options": [
+      "Annual review of installs",
+      "Emailed zip files",
+      "A controlled plugin marketplace enforced by managed settings",
+      "Instructions in CLAUDE.md"
+    ],
+    "answer": 2,
+    "explanation": "Consistent and enforceable."
+  },
+  {
+    "id": 208,
+    "difficulty": "medium",
+    "category": "agents-and-workflow-implementation",
+    "question": "An invoice process has fixed, known steps and strict audit needs. Which architecture?",
+    "options": [
+      "An autonomous multi-agent system",
+      "One agent with every tool",
+      "A code-orchestrated workflow with model calls per step",
+      "A debate between agents"
+    ],
+    "answer": 2,
+    "explanation": "A code-orchestrated workflow with model calls per step. This addresses the stated constraint directly."
+  },
+  {
+    "id": 209,
+    "difficulty": "medium",
+    "category": "agents-and-workflow-implementation",
+    "question": "An open-ended investigation has steps that depend on each finding. Which architecture?",
+    "options": [
+      "A fixed prompt chain",
+      "A bounded agent loop with tools",
+      "A single completion",
+      "A nightly batch"
+    ],
+    "answer": 1,
+    "explanation": "A bounded agent loop with tools. This addresses the stated constraint directly."
+  },
+  {
+    "id": 210,
+    "difficulty": "medium",
+    "category": "agents-and-workflow-implementation",
+    "question": "When is a multi-agent design justified over one agent?",
+    "options": [
+      "Independent subtasks benefit from isolated context and parallelism",
+      "Every task, for quality",
+      "To avoid writing tests",
+      "When steps are strictly sequential"
+    ],
+    "answer": 0,
+    "explanation": "Independent subtasks benefit from isolated context and parallelism. This addresses the stated constraint directly."
+  },
+  {
+    "id": 211,
+    "difficulty": "medium",
+    "category": "claude-code-engineering-workflows",
+    "question": "What makes a task a good candidate for parallel coding agents?",
+    "options": [
+      "Edits to one shared file",
+      "Undecided architecture",
+      "Strictly ordered steps",
+      "Independent modules with clear interfaces and tests"
+    ],
+    "answer": 3,
+    "explanation": "Independent modules with clear interfaces and tests. This addresses the stated constraint directly."
+  },
+  {
+    "id": 212,
+    "difficulty": "medium",
+    "category": "claude-code-engineering-workflows",
+    "question": "Parallel agents pass their own tests but the merged result fails. What is missing?",
+    "options": [
+      "Larger context windows",
+      "More agents",
+      "An integration stage running the full suite on merged code",
+      "A longer prompt"
+    ],
+    "answer": 2,
+    "explanation": "An integration stage running the full suite on merged code. This addresses the stated constraint directly."
+  },
+  {
+    "id": 213,
+    "difficulty": "medium",
+    "category": "claude-code-engineering-workflows",
+    "question": "Two agents need the same interface changed. What should happen first?",
+    "options": [
+      "Let both change it",
+      "Agree and commit the interface, then fan out",
+      "Skip tests",
+      "Merge whichever finishes first"
+    ],
+    "answer": 1,
+    "explanation": "Agree and commit the interface, then fan out. This addresses the stated constraint directly."
+  },
+  {
+    "id": 214,
+    "difficulty": "medium",
+    "category": "claude-code-engineering-workflows",
+    "question": "An AI reviewer keeps flagging an accepted project pattern. Fix?",
+    "options": [
+      "Add explicit exclusion criteria and the pattern to review context",
+      "Tell it to be conservative",
+      "Disable review",
+      "Raise max_tokens"
+    ],
+    "answer": 0,
+    "explanation": "Add explicit exclusion criteria and the pattern to review context. This addresses the stated constraint directly."
+  },
+  {
+    "id": 215,
+    "difficulty": "medium",
+    "category": "claude-code-engineering-workflows",
+    "question": "A re-run after new commits repeats earlier comments. Fix?",
+    "options": [
+      "Delete old comments manually",
+      "Review only once",
+      "Lower temperature",
+      "Pass prior findings and report only new or unresolved ones"
+    ],
+    "answer": 3,
+    "explanation": "Pass prior findings and report only new or unresolved ones. This addresses the stated constraint directly."
+  },
+  {
+    "id": 216,
+    "difficulty": "medium",
+    "category": "claude-code-engineering-workflows",
+    "question": "A 50-file pull request gets uneven AI review. Fix?",
+    "options": [
+      "One bigger pass",
+      "Review a random sample",
+      "Per-file passes plus a cross-file integration pass",
+      "Self-review by the authoring session"
+    ],
+    "answer": 2,
+    "explanation": "Per-file passes plus a cross-file integration pass. This addresses the stated constraint directly."
+  },
+  {
+    "id": 217,
+    "difficulty": "medium",
+    "category": "claude-code-engineering-workflows",
+    "question": "Where should an organisation enforce a rule every developer's agent must obey?",
+    "options": [
+      "Each user's CLAUDE.md",
+      "Managed settings",
+      "A README",
+      "Local settings"
+    ],
+    "answer": 1,
+    "explanation": "Managed settings. This addresses the stated constraint directly."
+  },
+  {
+    "id": 218,
+    "difficulty": "medium",
+    "category": "claude-code-engineering-workflows",
+    "question": "How should shared team-level Claude Code conventions for one repository be distributed?",
+    "options": [
+      "Committed project settings, CLAUDE.md and rules",
+      "Each developer's home directory",
+      "Chat messages",
+      "Environment variables only"
+    ],
+    "answer": 0,
+    "explanation": "Committed project settings, CLAUDE.md and rules. This addresses the stated constraint directly."
+  },
+  {
+    "id": 219,
+    "difficulty": "medium",
+    "category": "security-safety-and-evaluation",
+    "question": "A slow agent request spans model calls and several tools. What instrumentation finds the delay?",
+    "options": [
+      "Only total request time",
+      "Daily averages",
+      "The model's self-report",
+      "One trace with a span per model and tool call"
+    ],
+    "answer": 3,
+    "explanation": "One trace with a span per model and tool call. This addresses the stated constraint directly."
+  },
+  {
+    "id": 220,
+    "difficulty": "medium",
+    "category": "security-safety-and-evaluation",
+    "question": "Which fields are most useful to record per model call?",
+    "options": [
+      "Only the final answer",
+      "Raw secrets",
+      "Model, prompt version, token usage, cache reads, latency and stop_reason",
+      "The developer's name only"
+    ],
+    "answer": 2,
+    "explanation": "Model, prompt version, token usage, cache reads, latency and stop_reason. This addresses the stated constraint directly."
+  },
+  {
+    "id": 221,
+    "difficulty": "medium",
+    "category": "security-safety-and-evaluation",
+    "question": "After a release, failures rose but overall averages barely moved. What analysis helps?",
+    "options": [
+      "Read one trace",
+      "Compare failure rates by cohort between versions",
+      "Restart the service",
+      "Average over a longer window"
+    ],
+    "answer": 1,
+    "explanation": "Compare failure rates by cohort between versions. This addresses the stated constraint directly."
+  },
+  {
+    "id": 222,
+    "difficulty": "medium",
+    "category": "security-safety-and-evaluation",
+    "question": "Thousands of failing traces must be triaged. What first step scales?",
+    "options": [
+      "Cluster by error type and attributes, then inspect representatives",
+      "Read all in order",
+      "Delete duplicates unread",
+      "Increase retries"
+    ],
+    "answer": 0,
+    "explanation": "Cluster by error type and attributes, then inspect representatives. This addresses the stated constraint directly."
+  },
+  {
+    "id": 223,
+    "difficulty": "medium",
+    "category": "claude-api-mechanics-and-integration",
+    "question": "How should a production remote MCP server authenticate clients and call downstream APIs?",
+    "options": [
+      "Forward the client token downstream",
+      "Share one static key in code",
+      "Skip auth inside the network",
+      "Validate audience-bound tokens and use its own downstream credentials"
+    ],
+    "answer": 3,
+    "explanation": "Validate audience-bound tokens and use its own downstream credentials. This addresses the stated constraint directly."
+  },
+  {
+    "id": 224,
+    "difficulty": "medium",
+    "category": "agents-and-workflow-implementation",
+    "question": "A support flow classifies a ticket and sends it to one of three fixed handlers. Which pattern?",
+    "options": [
+      "Autonomous multi-agent team",
+      "Unbounded agent loop",
+      "Routing workflow",
+      "Evaluator debate"
+    ],
+    "answer": 2,
+    "explanation": "Routing workflow. This addresses the stated constraint directly."
+  },
+  {
+    "id": 225,
+    "difficulty": "medium",
+    "category": "agents-and-workflow-implementation",
+    "question": "A draft must be refined against clear criteria until it passes. Which pattern?",
+    "options": [
+      "Single completion",
+      "Evaluator-optimizer loop with a stop limit",
+      "Parallel voting with no criteria",
+      "Nightly batch"
+    ],
+    "answer": 1,
+    "explanation": "Evaluator-optimizer loop with a stop limit. This addresses the stated constraint directly."
+  },
+  {
+    "id": 226,
+    "difficulty": "medium",
+    "category": "agents-and-workflow-implementation",
+    "question": "Subtasks cannot be predicted until the input is seen. Which pattern?",
+    "options": [
+      "Orchestrator-workers",
+      "Fixed prompt chain",
+      "Static router",
+      "One-shot prompt"
+    ],
+    "answer": 0,
+    "explanation": "Orchestrator-workers. This addresses the stated constraint directly."
+  },
+  {
+    "id": 227,
+    "difficulty": "medium",
+    "category": "agents-and-workflow-implementation",
+    "question": "A single well-written call already meets the quality target. What should the team do?",
+    "options": [
+      "Add an orchestrator",
+      "Add three reviewer agents",
+      "Convert it to a loop",
+      "Keep the single call rather than add agent complexity"
+    ],
+    "answer": 3,
+    "explanation": "Keep the single call rather than add agent complexity. This addresses the stated constraint directly."
   }
 ];

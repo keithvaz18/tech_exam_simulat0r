@@ -4930,12 +4930,432 @@ const questionBank = [
     ],
     "answer": 2,
     "explanation": "context: fork runs the command in an isolated subagent context, keeping intermediate output out of the main session. Tool restrictions and file location do not isolate context."
+  },
+  {
+    "id": 361,
+    "difficulty": "medium",
+    "category": "tool-design-mcp",
+    "question": "A PR-review agent must catch breakage the diff does not show, such as an alias still used elsewhere, using linked Jira comments and bug reports. What should the team do?",
+    "options": [
+      "Add a CLAUDE.md note to consult Jira",
+      "Add a Jira MCP server to the shared .mcp.json with ${ENV_VAR} credentials, and verify ticket leads with Grep and Read",
+      "Commit the Jira token in .mcp.json",
+      "Rely on the diff with a larger context window"
+    ],
+    "answer": 1,
+    "explanation": "The agent needs a tool to reach ticket data; ticket claims are leads to verify in code."
+  },
+  {
+    "id": 362,
+    "difficulty": "medium",
+    "category": "tool-design-mcp",
+    "question": "A CI job runs claude --bare -p and reports no Jira tools, although .mcp.json defines the server. What is the fix?",
+    "options": [
+      "Raise --max-turns",
+      "List the server in CLAUDE.md",
+      "Pass the server explicitly with --mcp-config because bare mode skips auto-discovery",
+      "Add --permission-mode plan"
+    ],
+    "answer": 2,
+    "explanation": "--bare ignores .mcp.json, hooks, skills, subagents and CLAUDE.md."
+  },
+  {
+    "id": 363,
+    "difficulty": "medium",
+    "category": "claude-code",
+    "question": "A scripted claude -p job must behave the same on every machine, whatever hooks, skills, MCP servers or CLAUDE.md a repo defines. Which flag?",
+    "options": [
+      "--safe-mode, built for scripted runs",
+      "--bare, then pass needed context with flags",
+      "--disable-slash-commands",
+      "--no-session-persistence"
+    ],
+    "answer": 1,
+    "explanation": "--bare skips auto-discovery; --safe-mode is for troubleshooting."
+  },
+  {
+    "id": 364,
+    "difficulty": "medium",
+    "category": "claude-code",
+    "question": "A claude -p job with subagents is capped by --max-budget-usd 5. Which statement is correct?",
+    "options": [
+      "Subagent spend counts, and the estimate can be slightly overshot",
+      "Each subagent gets its own 5",
+      "The cap is exact",
+      "Only the main conversation counts"
+    ],
+    "answer": 0,
+    "explanation": "The cap uses a client-side estimate."
+  },
+  {
+    "id": 365,
+    "difficulty": "medium",
+    "category": "claude-code",
+    "question": "A review job must be unable to edit files, not merely prompted. Which flag restricts tools?",
+    "options": [
+      "--allowedTools Read",
+      "--permission-mode acceptEdits",
+      "--max-turns 1",
+      "--tools with only Read,Grep,Glob"
+    ],
+    "answer": 3,
+    "explanation": "--allowedTools only pre-approves."
+  },
+  {
+    "id": 366,
+    "difficulty": "medium",
+    "category": "claude-code",
+    "question": "A locked-down CI run must deny anything that would prompt. What fits?",
+    "options": [
+      "--dangerously-skip-permissions",
+      "Default mode plus a job timeout",
+      "--permission-mode dontAsk with explicit allow rules",
+      "Drop the -p flag"
+    ],
+    "answer": 2,
+    "explanation": "Would-be prompts become denials."
+  },
+  {
+    "id": 367,
+    "difficulty": "medium",
+    "category": "tool-design-mcp",
+    "question": "A subagent with tools Read, Grep, Glob, Bash modified a file by shell redirect. What is the fix?",
+    "options": [
+      "Say read-only in the description",
+      "Remove Bash, or block writes with a deny rule or PreToolUse hook",
+      "Disallow only Write and Edit",
+      "Set maxTurns to 1"
+    ],
+    "answer": 1,
+    "explanation": "Bash can change files by itself."
+  },
+  {
+    "id": 368,
+    "difficulty": "medium",
+    "category": "tool-design-mcp",
+    "question": "CI must connect only to MCP servers in an approved JSON file. Which combination?",
+    "options": [
+      "--mcp-config with --strict-mcp-config",
+      "--mcp-config alone",
+      "--bare alone",
+      "--allowedTools mcp__*"
+    ],
+    "answer": 0,
+    "explanation": "Strict mode ignores every other MCP source."
+  },
+  {
+    "id": 369,
+    "difficulty": "medium",
+    "category": "prompt-structured-output",
+    "question": "A script reads structured_output from claude -p with --json-schema and it is sometimes absent. What should it do?",
+    "options": [
+      "Parse the result text as JSON",
+      "Raise max_tokens until it appears",
+      "Regex the reply",
+      "Check presence and treat absence as a failed run"
+    ],
+    "answer": 3,
+    "explanation": "A run can end without valid structured output."
+  },
+  {
+    "id": 370,
+    "difficulty": "medium",
+    "category": "agentic-architecture",
+    "question": "budget_tokens was set to stop subagents looping and running up cost. What actually works?",
+    "options": [
+      "A larger thinking budget",
+      "A CLAUDE.md note",
+      "Limit turns with maxTurns or --max-turns and spend with --max-budget-usd",
+      "A lower temperature"
+    ],
+    "answer": 2,
+    "explanation": "budget_tokens only bounds thinking."
+  },
+  {
+    "id": 371,
+    "difficulty": "medium",
+    "category": "agentic-architecture",
+    "question": "The built-in Explore subagent ignores a CLAUDE.md rule to skip vendor/. What is the fix?",
+    "options": [
+      "Repeat it in bold in CLAUDE.md",
+      "Restate the rule in the delegation prompt; Explore starts without CLAUDE.md",
+      "Assume history is shared",
+      "Raise maxTurns"
+    ],
+    "answer": 1,
+    "explanation": "Explore and Plan skip CLAUDE.md."
+  },
+  {
+    "id": 372,
+    "difficulty": "medium",
+    "category": "agentic-architecture",
+    "question": "A coordinator never delegates. Which tool must be available to it?",
+    "options": [
+      "Agent, formerly Task, which still works as an alias",
+      "Delegate",
+      "Skill",
+      "None, subagents start automatically"
+    ],
+    "answer": 0,
+    "explanation": "Subagents are spawned through the Agent tool."
+  },
+  {
+    "id": 373,
+    "difficulty": "medium",
+    "category": "prompt-structured-output",
+    "question": "The API rejects budget_tokens 20000 with max_tokens 16000. Why?",
+    "options": [
+      "max_tokens must be smaller than the budget",
+      "The budget must be smaller than max_tokens",
+      "Thinking forbids max_tokens",
+      "The budget needs a forced tool_choice"
+    ],
+    "answer": 1,
+    "explanation": "Thinking comes out of the output allowance."
+  },
+  {
+    "id": 374,
+    "difficulty": "medium",
+    "category": "agentic-architecture",
+    "question": "Which frontmatter field gives a subagent the team's API conventions from its first turn?",
+    "options": [
+      "skills",
+      "context: fork",
+      "maxTurns",
+      "mcpServers"
+    ],
+    "answer": 0,
+    "explanation": "skills injects the full skill content at startup."
+  },
+  {
+    "id": 375,
+    "difficulty": "medium",
+    "category": "tool-design-mcp",
+    "question": "A Jira comment says an old function alias still exists after a rename. What should the review agent do next?",
+    "options": [
+      "Trust the comment and approve",
+      "Ask the author to list callers",
+      "Read the whole repository",
+      "Grep for references and aliases, then Read the relevant files"
+    ],
+    "answer": 3,
+    "explanation": "Ticket context gives leads; code verifies them."
+  },
+  {
+    "id": 376,
+    "difficulty": "medium",
+    "category": "context-reliability",
+    "question": "Hours into exploring a large codebase, Claude cites typical patterns instead of the classes it found earlier. Fix?",
+    "options": [
+      "Raise max_tokens",
+      "Lower temperature",
+      "Record key findings in a scratchpad file and reference it",
+      "Re-read every file each turn"
+    ],
+    "answer": 2,
+    "explanation": "Record key findings in a scratchpad file and reference it. This addresses the stated constraint directly."
+  },
+  {
+    "id": 377,
+    "difficulty": "medium",
+    "category": "context-reliability",
+    "question": "Verbose discovery output is filling the main session during a legacy audit. What helps?",
+    "options": [
+      "Paste all files into CLAUDE.md",
+      "Delegate discovery to subagents that return summaries",
+      "Disable Grep",
+      "Ask for shorter replies"
+    ],
+    "answer": 1,
+    "explanation": "Delegate discovery to subagents that return summaries. This addresses the stated constraint directly."
+  },
+  {
+    "id": 378,
+    "difficulty": "medium",
+    "category": "context-reliability",
+    "question": "A long multi-agent codebase analysis may crash midway. How is it made recoverable?",
+    "options": [
+      "Each agent exports state to a manifest that is loaded on resume",
+      "Keep state only in conversation history",
+      "Restart from scratch",
+      "Increase the timeout"
+    ],
+    "answer": 0,
+    "explanation": "Each agent exports state to a manifest that is loaded on resume. This addresses the stated constraint directly."
+  },
+  {
+    "id": 379,
+    "difficulty": "medium",
+    "category": "context-reliability",
+    "question": "Context is full of exploration noise but the investigation must continue. Which command?",
+    "options": [
+      "/clear and forget findings",
+      "/memory",
+      "/init",
+      "/compact"
+    ],
+    "answer": 3,
+    "explanation": "/compact. This addresses the stated constraint directly."
+  },
+  {
+    "id": 380,
+    "difficulty": "medium",
+    "category": "tool-design-mcp",
+    "question": "analyze_content and analyze_document have near-identical descriptions and are confused. Fix?",
+    "options": [
+      "Add a routing classifier",
+      "Set tool_choice to any",
+      "Rename and rewrite descriptions with distinct purpose, inputs and outputs",
+      "Lower temperature"
+    ],
+    "answer": 2,
+    "explanation": "Rename and rewrite descriptions with distinct purpose, inputs and outputs. This addresses the stated constraint directly."
+  },
+  {
+    "id": 381,
+    "difficulty": "medium",
+    "category": "tool-design-mcp",
+    "question": "What belongs in a good tool description?",
+    "options": [
+      "Only the tool's name restated",
+      "Inputs, example queries, edge cases and when to use it over similar tools",
+      "The implementation source",
+      "The API key"
+    ],
+    "answer": 1,
+    "explanation": "Inputs, example queries, edge cases and when to use it over similar tools. This addresses the stated constraint directly."
+  },
+  {
+    "id": 382,
+    "difficulty": "medium",
+    "category": "tool-design-mcp",
+    "question": "A generic analyze_document tool is used inconsistently. What design change helps?",
+    "options": [
+      "Split it into purpose-specific tools with clear input and output contracts",
+      "Make its description shorter",
+      "Add more parameters",
+      "Force it on every turn"
+    ],
+    "answer": 0,
+    "explanation": "Split it into purpose-specific tools with clear input and output contracts. This addresses the stated constraint directly."
+  },
+  {
+    "id": 383,
+    "difficulty": "medium",
+    "category": "context-reliability",
+    "question": "A search subagent times out. What should it return to the coordinator?",
+    "options": [
+      "An empty success",
+      "A generic unavailable message",
+      "Nothing, and end the workflow",
+      "Failure type, attempted query, partial results and alternatives"
+    ],
+    "answer": 3,
+    "explanation": "Failure type, attempted query, partial results and alternatives. This addresses the stated constraint directly."
+  },
+  {
+    "id": 384,
+    "difficulty": "medium",
+    "category": "context-reliability",
+    "question": "One of four research sources is unreachable. How should the report handle it?",
+    "options": [
+      "Present it as complete",
+      "Abort everything",
+      "Proceed with results and annotate the coverage gap",
+      "Invent the missing findings"
+    ],
+    "answer": 2,
+    "explanation": "Proceed with results and annotate the coverage gap. This addresses the stated constraint directly."
+  },
+  {
+    "id": 385,
+    "difficulty": "medium",
+    "category": "claude-code",
+    "question": "A library migration affects 45 files and has several viable approaches. Which mode first?",
+    "options": [
+      "Direct execution",
+      "Plan mode",
+      "Headless bare mode",
+      "Auto-accept edits"
+    ],
+    "answer": 1,
+    "explanation": "Plan mode. This addresses the stated constraint directly."
+  },
+  {
+    "id": 386,
+    "difficulty": "medium",
+    "category": "claude-code",
+    "question": "A one-line null check has a clear stack trace. Which approach?",
+    "options": [
+      "Direct execution",
+      "Plan mode with a design review",
+      "Spawn five subagents",
+      "Write a new Skill"
+    ],
+    "answer": 0,
+    "explanation": "Direct execution. This addresses the stated constraint directly."
+  },
+  {
+    "id": 387,
+    "difficulty": "medium",
+    "category": "tool-design-mcp",
+    "question": "An agent uses built-in Grep instead of a more capable MCP search tool. What should change first?",
+    "options": [
+      "Remove Grep globally",
+      "Raise temperature",
+      "Expand the MCP tool's description to explain its capabilities, outputs and when to prefer it",
+      "Add more MCP servers"
+    ],
+    "answer": 2,
+    "explanation": "Expand the MCP tool's description to explain its capabilities, outputs and when to prefer it. This addresses the stated constraint directly."
+  },
+  {
+    "id": 388,
+    "difficulty": "medium",
+    "category": "tool-design-mcp",
+    "question": "A system prompt says 'analyze' everything, and one analyze tool is now over-selected. Fix?",
+    "options": [
+      "Force tool_choice any",
+      "Review the prompt for keyword-sensitive wording that overrides tool descriptions",
+      "Delete the other tools",
+      "Raise max_tokens"
+    ],
+    "answer": 1,
+    "explanation": "Review the prompt for keyword-sensitive wording that overrides tool descriptions. This addresses the stated constraint directly."
+  },
+  {
+    "id": 389,
+    "difficulty": "medium",
+    "category": "tool-design-mcp",
+    "question": "get_customer and lookup_order accept similar IDs and are misrouted. What is the lowest-effort first fix?",
+    "options": [
+      "Add input formats, examples and boundaries to both descriptions",
+      "Build a classifier router",
+      "Fine-tune a model",
+      "Merge every tool into one"
+    ],
+    "answer": 0,
+    "explanation": "Add input formats, examples and boundaries to both descriptions. This addresses the stated constraint directly."
+  },
+  {
+    "id": 390,
+    "difficulty": "medium",
+    "category": "tool-design-mcp",
+    "question": "What is the primary signal Claude uses to choose among tools?",
+    "options": [
+      "Their order in the list",
+      "The server name alone",
+      "The length of the schema",
+      "The tool descriptions"
+    ],
+    "answer": 3,
+    "explanation": "The tool descriptions. This addresses the stated constraint directly."
   }
 ];
 
 // --- TOP 100 INTERVIEW INDICES ---
 // ZERO-BASED ARRAY INDICES (not question IDs), priority ordered.
-// 352-question bank. First 20 are MUST-KNOW; remaining items are weighted by the official exam blueprint.
+// 382-question bank. First 20 are MUST-KNOW; remaining items are weighted by the official exam blueprint.
 const hotsQuestions = [
     // TIER 1 - MUST KNOW
     108, // agentic-architecture

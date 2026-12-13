@@ -163,3 +163,5 @@ t = re.sub(r'Consolidated recall cards: \*\*\d+\*\*', f'Consolidated recall card
 t = re.sub(r'Questions in source bank: \*\*\d+\*\*', f'Questions in source bank: **{len(bank)}**', t)
 rp.write_text(t, encoding='utf-8')
 print('OK', len(bank), 'questions;', len(CARDS), 'cards')
+import exam_extras
+exam_extras.append('claude_architect')

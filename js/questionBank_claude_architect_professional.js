@@ -1,4 +1,4 @@
-/* CLAUDE CERTIFIED ARCHITECT — PROFESSIONAL (CCAR-P) — 210 professional-level practice MCQs. */
+/* CLAUDE CERTIFIED ARCHITECT — PROFESSIONAL (CCAR-P) — 216 professional-level practice MCQs. */
 const questionBank = [
   {
     "id": 1,
@@ -2969,5 +2969,89 @@ const questionBank = [
     ],
     "answer": 2,
     "explanation": "Correlated traces turn scattered logs into a diagnosable path through the system."
+  },
+  {
+    "id": 211,
+    "difficulty": "medium",
+    "category": "claude-code-configuration-and-workflows",
+    "question": "claude --bare -p fails to authenticate in CI but works on a laptop signed in with OAuth. Why?",
+    "options": [
+      "Bare mode disables permission rules",
+      "Bare mode ignores OAuth and keychain logins, so supply ANTHROPIC_API_KEY or an apiKeyHelper via --settings",
+      "A budget cap must be set first",
+      "CLAUDE.md must contain the key"
+    ],
+    "answer": 1,
+    "explanation": "Bare mode does not read stored logins."
+  },
+  {
+    "id": 212,
+    "difficulty": "medium",
+    "category": "integration",
+    "question": "Every repo's review agent must read Jira, with no developer able to add other MCP servers. Which design?",
+    "options": [
+      "Personal configs reviewed quarterly",
+      "Project .mcp.json with ${ENV_VAR} credentials, plus a managed MCP allowlist",
+      "A shared token committed in .mcp.json",
+      "A CLAUDE.md list of approved servers"
+    ],
+    "answer": 1,
+    "explanation": "Managed settings cannot be overridden."
+  },
+  {
+    "id": 213,
+    "difficulty": "medium",
+    "category": "claude-code-configuration-and-workflows",
+    "question": "Hundreds of repos need identical CI behaviour, independent of repo hooks or CLAUDE.md, under one central policy. Approach?",
+    "options": [
+      "--bare with the policy via --settings, explicit context and an API key",
+      "--safe-mode",
+      "A CLAUDE.md in every repo",
+      "--dangerously-skip-permissions"
+    ],
+    "answer": 0,
+    "explanation": "Bare mode skips repo auto-discovery."
+  },
+  {
+    "id": 214,
+    "difficulty": "medium",
+    "category": "agentic-architecture-and-orchestration",
+    "question": "Nested subagents sometimes run far too long and cost too much. What bounds this?",
+    "options": [
+      "budget_tokens on the coordinator",
+      "A CLAUDE.md note",
+      "Disabling prompt caching",
+      "maxTurns, a nesting depth limit and --max-budget-usd"
+    ],
+    "answer": 3,
+    "explanation": "Turns, depth and spend are separate controls."
+  },
+  {
+    "id": 215,
+    "difficulty": "medium",
+    "category": "developer-productivity-and-operational-management",
+    "question": "Per-user context in the system prompt ruins cache reuse across scripted runs. Which flag helps?",
+    "options": [
+      "--system-prompt-snapshot off",
+      "--bare",
+      "--exclude-dynamic-system-prompt-sections",
+      "--append-system-prompt with user details"
+    ],
+    "answer": 2,
+    "explanation": "It moves per-user context into the first user message."
+  },
+  {
+    "id": 216,
+    "difficulty": "medium",
+    "category": "claude-models-prompting-and-context",
+    "question": "A workload mixes easy and hard requests. How should thinking be configured?",
+    "options": [
+      "A large fixed budget always",
+      "Adaptive thinking with effort levels",
+      "No thinking ever",
+      "budget_tokens above max_tokens"
+    ],
+    "answer": 1,
+    "explanation": "Reasoning scales with difficulty."
   }
 ];

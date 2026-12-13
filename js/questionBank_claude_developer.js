@@ -3012,12 +3012,110 @@ const questionBank = [
     ],
     "answer": 1,
     "explanation": "Clear, distinct tools reduce misselection and token overhead."
+  },
+  {
+    "id": 219,
+    "difficulty": "medium",
+    "category": "claude-code",
+    "question": "How do you cap the agentic turns of one custom subagent?",
+    "options": [
+      "Set budget_tokens to the turn count",
+      "Set maxTurns in the subagent's definition",
+      "Use --max-budget-usd as a turn counter",
+      "Ask it in the prompt to stop early"
+    ],
+    "answer": 1,
+    "explanation": "maxTurns is per subagent; budget_tokens bounds thinking and the budget flag bounds spend."
+  },
+  {
+    "id": 220,
+    "difficulty": "medium",
+    "category": "claude-code",
+    "question": "A -p run with --max-budget-usd 5 reports slightly over 5. Why?",
+    "options": [
+      "It applies only to the first request",
+      "The cap is checked against a client-side estimate",
+      "Subagent spend is excluded",
+      "The API ignores it"
+    ],
+    "answer": 1,
+    "explanation": "Leave headroom."
+  },
+  {
+    "id": 221,
+    "difficulty": "medium",
+    "category": "claude-code",
+    "question": "Which flag removes tools rather than only skipping the prompt?",
+    "options": [
+      "--tools or --disallowedTools",
+      "--allowedTools",
+      "--permission-mode acceptEdits",
+      "--max-turns 1"
+    ],
+    "answer": 0,
+    "explanation": "--allowedTools is an approval list."
+  },
+  {
+    "id": 222,
+    "difficulty": "medium",
+    "category": "model-optimization",
+    "question": "Why does budget_tokens 8000 with max_tokens 4000 fail?",
+    "options": [
+      "max_tokens must be below the budget",
+      "Thinking forbids streaming",
+      "The budget counts input tokens",
+      "budget_tokens must be below max_tokens"
+    ],
+    "answer": 3,
+    "explanation": "Thinking comes out of the output allowance."
+  },
+  {
+    "id": 223,
+    "difficulty": "medium",
+    "category": "claude-code",
+    "question": "Which flag makes a scripted claude -p call skip discovery of hooks, skills, MCP servers and CLAUDE.md?",
+    "options": [
+      "--safe-mode",
+      "--bare",
+      "--disable-slash-commands",
+      "--no-session-persistence"
+    ],
+    "answer": 1,
+    "explanation": "--bare is the minimal scripted mode."
+  },
+  {
+    "id": 224,
+    "difficulty": "medium",
+    "category": "claude-code",
+    "question": "A headless job must stop after a limited number of agentic turns. Which option?",
+    "options": [
+      "--max-turns N",
+      "--max-budget-usd",
+      "--bare",
+      "budget_tokens"
+    ],
+    "answer": 0,
+    "explanation": "It applies to print mode and exits with an error."
+  },
+  {
+    "id": 225,
+    "difficulty": "medium",
+    "category": "claude-code",
+    "question": "A CI script needs schema-validated findings from claude -p. What should it use and check?",
+    "options": [
+      "Text output plus regex",
+      "--bare alone",
+      "A prompt asking for JSON",
+      "--output-format json with --json-schema, checking structured_output exists"
+    ],
+    "answer": 3,
+    "explanation": "The field is absent when no valid output was produced."
   }
 ];
 
 // --- TOP 100 INTERVIEW INDICES ---
 // ZERO-BASED ARRAY INDICES (not question IDs), priority ordered.
-// 215-question bank. First 20 are MUST-KNOW; remaining items are weighted by the official exam blueprint.
+// 222-question bank. First 20 are MUST-KNOW; remaining items are weighted by the official exam blueprint.
 const hotsQuestions = [
     // TIER 1 - MUST KNOW
     103, // agents-workflows

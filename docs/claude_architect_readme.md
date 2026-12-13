@@ -17,20 +17,20 @@ The objectives most worth drilling, with the practice questions that cover each.
 
 | Objective | Key recall | Practice question IDs |
 |---|---|---|
-| Orchestration safeguards: every session ends resolved or escalated | Wrap the loop in orchestration code; every exit path (end_turn, iteration cap, max_tokens, tool failure, timeout, exception) ends in a resolution or a human escalation with a handoff package. The cap is a safety net, not the primary stop. | 265-269 |
+| Orchestration safeguards: every session ends resolved or escalated | Wrap the loop in orchestration code; every exit path (end_turn, iteration cap, max_tokens, tool failure, timeout, exception) ends in a resolution or a human escalation with a handoff package. The cap is a safety net, not the primary stop. | 265-269, 364, 370, 373, 383-384 |
 | Iterative refinement workflows | Concrete input/output examples beat prose; test-first then feed specific failures; batch interacting issues in one message, fix independent ones sequentially; interview pattern for unclear requirements. | 278-282 |
-| Enforce via settings/hooks vs advise in CLAUDE.md | CLAUDE.md is advisory context; settings permissions (deny rules) and hooks are deterministic. Anything that must always or never happen goes in hooks/permissions; conventions go in CLAUDE.md. | 283-286 |
-| Project context: @ references vs CLAUDE.md vs inline | Reusable cross-session, team-wide → CLAUDE.md (import files with @). Specific file for this task → @ reference in the prompt. One-off detail → inline. Keep CLAUDE.md modular with @ imports or path-scoped rules. | 292-295 |
+| Enforce via settings/hooks vs advise in CLAUDE.md | CLAUDE.md is advisory context; settings permissions (deny rules) and hooks are deterministic. Anything that must always or never happen goes in hooks/permissions; conventions go in CLAUDE.md. | 283-286, 365-367 |
+| Project context: @ references vs CLAUDE.md vs inline | Reusable cross-session, team-wide → CLAUDE.md (import files with @). Specific file for this task → @ reference in the prompt. One-off detail → inline. Keep CLAUDE.md modular with @ imports or path-scoped rules. | 292-295, 371 |
 | Escalation decision criteria | Explicit human request → escalate immediately (no investigation first). Frustration alone → acknowledge and offer help, escalate if reiterated. Policy gap or no progress → escalate. Multiple matches → ask for identifiers. Sentiment and self-reported confidence are unreliable triggers. | 296-300 |
-| Structured output method; tool_use + tool_choice guarantee | tool_use + JSON schema = strongest compliance (syntax, not semantics). tool_choice: auto (may reply in text) · any (must call a tool, model chooses) · {type:tool,name} (that tool) · none. Forced choice = no preamble. | 305-310 |
+| Structured output method; tool_use + tool_choice guarantee | tool_use + JSON schema = strongest compliance (syntax, not semantics). tool_choice: auto (may reply in text) · any (must call a tool, model chooses) · {type:tool,name} (that tool) · none. Forced choice = no preamble. | 305-310, 369 |
 | tool_choice and multi-tool sequencing | Prerequisite order for consequential workflows is enforced programmatically (gate or hook), optionally forcing the first tool via tool_choice then returning to auto. Prompt order is probabilistic. | 311-313 |
 | Extraction schemas: optional, nullable, enums | Required fields force fabrication → make fields optional/nullable. Enums get 'other' + detail and 'unclear'. Schemas fix syntax, not semantics. | 301-304 |
-| Codebase exploration with Grep, Glob, Read | Grep = search contents (callers, error strings); Glob = match file paths; Read = open a file. Build understanding incrementally: Grep entry points → Read → follow imports; subagents for verbose discovery; scratchpad notes. | 314-315 |
+| Codebase exploration with Grep, Glob, Read | Grep = search contents (callers, error strings); Glob = match file paths; Read = open a file. Build understanding incrementally: Grep entry points → Read → follow imports; subagents for verbose discovery; scratchpad notes. | 314-315, 375, 376-379 |
 | Stateless API and conversation history | Messages API is stateless: send the full relevant history every request. Keep canonical history server-side; append assistant tool_use turn then user tool_result turn; never let clients forge roles. | 316-318 |
-| Tool descriptions and MCP integration | Descriptions are the selection mechanism: purpose, input formats, examples, edge cases, when to use vs similar tools. MCP: project .mcp.json with ${ENV_VAR}, personal ~/.claude.json, verify discovery with /mcp. | 319-321 |
+| Tool descriptions and MCP integration | Descriptions are the selection mechanism: purpose, input formats, examples, edge cases, when to use vs similar tools. MCP: project .mcp.json with ${ENV_VAR}, personal ~/.claude.json, verify discovery with /mcp. | 319-321, 361-362, 368, 380-382, 387-390 |
 | Session resumption and re-analysis | --resume a named session, then tell the agent exactly which files changed for targeted re-analysis; if tool results are stale, start fresh with an injected summary; fork_session to branch from a baseline. | 271-273 |
-| Configuration mechanism, commands and plan mode | CLAUDE.md = always-on standards; .claude/rules + paths glob = file-type conventions; skills = on-demand workflows; hooks = deterministic; settings = access. Commands: .claude/commands (shared) vs ~/.claude/commands (personal). Plan mode for big/ambiguous/multi-approach; direct for small, clear, reversible. | 287-291 |
-| Dynamic task decomposition | Open-ended work: generate subtasks adaptively (map structure, prioritise, revise as findings arrive). Fixed chains only when steps are predictable. | 274-275 |
+| Configuration mechanism, commands and plan mode | CLAUDE.md = always-on standards; .claude/rules + paths glob = file-type conventions; skills = on-demand workflows; hooks = deterministic; settings = access. Commands: .claude/commands (shared) vs ~/.claude/commands (personal). Plan mode for big/ambiguous/multi-approach; direct for small, clear, reversible. | 287-291, 363, 374, 385-386 |
+| Dynamic task decomposition | Open-ended work: generate subtasks adaptively (map structure, prioritise, revise as findings arrive). Fixed chains only when steps are predictable. | 274-275, 372 |
 | Structured handoff packages | Handoff = customer ID, root cause, actions taken, amounts, authorization state, recommended next action. The human has no transcript. | 270-270 |
 | PreToolUse / PostToolUse hooks for business rules | PreToolUse blocks or redirects before the call (refund limits); PostToolUse transforms or checks after (normalise data, format, lint, tests). Deterministic, not model discretion. | 276-277 |
 
@@ -46,7 +46,7 @@ The 30 task statements in the guide were checked against the bank. Most were alr
 | 1.2 | 326, 331 |
 | 1.3 | 332, 333 |
 | 1.4 | 322, 334 |
-| 2.1 | 323 |
+| 2.1 | 323, 387-390 |
 | 2.2 | 335 |
 | 2.3 | 328, 336 |
 | 2.4 | 337 |
@@ -164,10 +164,32 @@ CLAUDE ARCHITECT — FOUNDATIONS
 3. State why the answer works using the reason column.
 4. Eliminate the trap because it conflicts with the scenario or source explanation.
 
+## Symptom → cause → fix correlator
+The last pages of `claude_architect_answers.pdf` hold the correlator (truncation, JSON fields, tools, loops, subagents, Claude Code, MCP, errors, security), CLI and subagent parameters (`--bare`, `maxTurns`, `budget_tokens`, Jira MCP for review context), production quick recall, and questions 353–367 in the simulator order.
+
+## Recall cards: CLI, limits and production
+| Trigger | Answer | Trap |
+|---|---|---|
+| scripted CI, reproducible | `--bare` + explicit `--mcp-config`, `--settings`, API key | `--safe-mode` |
+| loop, cost, fan-out | `maxTurns`, `--max-turns`, `--max-budget-usd` | `budget_tokens` |
+| review beyond the diff | Jira MCP, then Grep and Read | trusting the ticket |
+| stale context, cache | clear in large batches, state in code | editing the system prompt |
+| traces at scale | cohorts, tail-based sampling | reading recent traces |
+| incident | mitigate, communicate, diagnose, learn | diagnose first |
+| org-wide policy | managed settings, plugin marketplace | wiki page |
+
+## Coverage top-up (thinnest topics)
+| Exam topic | Practice question IDs |
+|---|---|
+| 5.4 | 376, 377, 378, 379 |
+| 2.1 | 380, 381, 382 |
+| 5.3 | 383, 384 |
+| 3.4 | 385, 386 |
+
 ## Source coverage
 
 - Question bank: `questionBank_claude_architect.js`
-- Questions in source bank: **352**
+- Questions in source bank: **382**
 - Consolidated recall cards: **37**
 - Recall cards are representative study aids derived from the supplied question bank, not an official exam blueprint.
 
@@ -178,7 +200,7 @@ CLAUDE ARCHITECT — FOUNDATIONS
 **Exam facts:** 60 items · 4 scenarios drawn from a bank of 6 · 120 min · pass = scaled **720 / 1000** · $125 · valid 12 months.
 The exam rewards **judgment about tradeoffs**: pick the *proportionate, root-cause* fix, and prefer **deterministic enforcement** over hopeful prompting.
 
-**Practice simulator coverage:** expanded to 352 curated questions (204 core + 40 API/SDK/MCP recall + 21 CI/CD onboarding and repo config + 57 score-report revision + 15 second-score-report gap questions; 17 paraphrase duplicates removed in total; their ids are intentionally unused so every other id stays stable; 23 exam-guide questions added as ids 322+) plus a refreshed 100-question priority set (`hotsQuestions`). The Hot 100 follows the official blueprint: Agentic Architecture 27, Tool Design & MCP 18, Claude Code 20, Prompt & Structured Output 20, and Context & Reliability 15. This is a preparation bank, not a representation of the live exam item count.
+**Practice simulator coverage:** expanded to 382 curated questions (204 core + 40 API/SDK/MCP recall + 21 CI/CD onboarding and repo config + 57 score-report revision + 15 second-score-report gap questions; 17 paraphrase duplicates removed in total; their ids are intentionally unused so every other id stays stable; 23 exam-guide questions added as ids 322+) plus a refreshed 100-question priority set (`hotsQuestions`). The Hot 100 follows the official blueprint: Agentic Architecture 27, Tool Design & MCP 18, Claude Code 20, Prompt & Structured Output 20, and Context & Reliability 15. This is a preparation bank, not a representation of the live exam item count.
 
 | # | Domain | Weight |
 | - | ------ | ------ |
@@ -732,9 +754,9 @@ Fine-tuning · API auth/billing · MCP hosting/infra · Claude internals · RLHF
 
 ## Practice bank and simulator files
 
-- `questionBank_claude_architect.js` contains 352 multiple-choice questions with stable zero-based IDs (ids 37, 152, 164, 171, 187, 299, 307 and 308 were removed as duplicates and are not reused), difficulty, official blueprint category, four options, answer index, and rationale.
+- `questionBank_claude_architect.js` contains 382 multiple-choice questions with stable zero-based IDs (ids 37, 152, 164, 171, 187, 299, 307 and 308 were removed as duplicates and are not reused), difficulty, official blueprint category, four options, answer index, and rationale.
 - `hotsQuestions` contains 100 unique zero-based indices, weighted to the five official domains and ordered by priority. Keep these as array indices; if the bank is reordered, regenerate the list.
 - `claude_architect_detailed_one_pager.png` is the companion visual quick reference for the five domains, scenario patterns, and root-cause fixes.
-- The exam guide states 60 live exam items, four scenarios selected from a bank of six, 120 minutes, and a scaled passing score of 720/1000. The 352-question bank is supplemental practice content.
+- The exam guide states 60 live exam items, four scenarios selected from a bank of six, 120 minutes, and a scaled passing score of 720/1000. The 382-question bank is supplemental practice content.
 
 **Preparation approach:** prioritize the Hot 100, explain why each distractor is wrong, and practice selecting the smallest deterministic fix that addresses the actual failure. Then complete all remaining questions and review scenario-based questions by domain. The current official exam guide remains authoritative if exam details change.

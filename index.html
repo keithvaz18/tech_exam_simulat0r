@@ -1536,6 +1536,13 @@ const web3BlockChainKeywords = [
 ];
 
 const claudeArchitectKeywords = [
+{word:"--strict-mcp-config", freq:4, domain:"ca-agentic", desc:"Scenario recall: --strict-mcp-config"},
+{word:"dontAsk Mode", freq:4, domain:"ca-agentic", desc:"Scenario recall: dontAsk Mode"},
+{word:"--tools vs --allowedTools", freq:4, domain:"ca-agentic", desc:"Scenario recall: --tools vs --allowedTools"},
+{word:"structured_output Check", freq:4, domain:"ca-agentic", desc:"Scenario recall: structured_output Check"},
+{word:"--bare Mode", freq:4, domain:"ca-agentic", desc:"Scenario recall: --bare Mode"},
+{word:"maxTurns", freq:4, domain:"ca-agentic", desc:"Scenario recall: maxTurns"},
+{word:"Jira MCP Context", freq:4, domain:"ca-agentic", desc:"Scenario recall: Jira MCP Context"},
 {word:"Agentic Loop", freq:5, domain:"ca-agentic", desc:"Loop on stop_reason tool_use until end_turn"},
 {word:"stop_reason", freq:5, domain:"ca-agentic", desc:"tool_use continues, end_turn terminates"},
 {word:"Hub-and-Spoke", freq:4, domain:"ca-agentic", desc:"Coordinator routes all subagent communication"},
@@ -1671,6 +1678,11 @@ const claudeArchitectKeywords = [
 ];
 
 const claudeDeveloperKeywords = [
+{word:"--max-budget-usd", freq:4, domain:"cd-tools", desc:"Scenario recall: --max-budget-usd"},
+{word:"--tools vs --allowedTools", freq:4, domain:"cd-tools", desc:"Scenario recall: --tools vs --allowedTools"},
+{word:"--bare Mode", freq:4, domain:"cd-tools", desc:"Scenario recall: --bare Mode"},
+{word:"maxTurns", freq:4, domain:"cd-tools", desc:"Scenario recall: maxTurns"},
+{word:"budget_tokens < max_tokens", freq:4, domain:"cd-tools", desc:"Scenario recall: budget_tokens < max_tokens"},
 {word:"Workflow vs Agent", freq:5, domain:"cd-agents", desc:"Fixed paths vs model-directed loop"},
 {word:"Agent SDK", freq:5, domain:"cd-agents", desc:"Build agents with Claude's harness"},
 {word:"Tool-Use Loop", freq:5, domain:"cd-agents", desc:"Continue on tool_use, stop on end_turn"},
@@ -1744,6 +1756,11 @@ const claudeDeveloperKeywords = [
 ];
 
 const claudeArchitectProfessionalKeywords = [
+{word:"maxTurns", freq:4, domain:"ca-agentic", desc:"Scenario recall: maxTurns"},
+{word:"Jira MCP Context", freq:4, domain:"ca-agentic", desc:"Scenario recall: Jira MCP Context"},
+{word:"--max-budget-usd", freq:4, domain:"ca-agentic", desc:"Scenario recall: --max-budget-usd"},
+{word:"--bare Mode", freq:4, domain:"ca-agentic", desc:"Scenario recall: --bare Mode"},
+{word:"Symptom to Cause to Fix", freq:4, domain:"ca-agentic", desc:"Scenario recall: Symptom to Cause to Fix"},
 {word:"Orchestration Code", freq:5, domain:"ca-agentic", desc:"Every exit path ends resolved or escalated; watchdog for dead sessions"},
 {word:"Truncated tool_use", freq:4, domain:"ca-agentic", desc:"max_tokens mid tool call: never execute, retry or escalate"},
 {word:"Escalation Trigger", freq:5, domain:"ca-context", desc:"Explicit request, policy gap, no progress; not sentiment or confidence"},
@@ -1784,6 +1801,16 @@ const claudeArchitectProfessionalKeywords = [
 ];
 
 const claudeDeveloperProfessionalKeywords = [
+{word:"Tenant Budgets", freq:4, domain:"cd-eval", desc:"Scenario recall: Tenant Budgets"},
+{word:"Parallel Tool Calls", freq:4, domain:"cd-eval", desc:"Scenario recall: Parallel Tool Calls"},
+{word:"Managed Settings", freq:4, domain:"cd-eval", desc:"Scenario recall: Managed Settings"},
+{word:"Shadow then Canary", freq:4, domain:"cd-eval", desc:"Scenario recall: Shadow then Canary"},
+{word:"Tenant ACL Retrieval", freq:4, domain:"cd-eval", desc:"Scenario recall: Tenant ACL Retrieval"},
+{word:"Batch Isolation", freq:4, domain:"cd-eval", desc:"Scenario recall: Batch Isolation"},
+{word:"Trace Cohorts", freq:4, domain:"cd-eval", desc:"Scenario recall: Trace Cohorts"},
+{word:"Tail-based Sampling", freq:4, domain:"cd-eval", desc:"Scenario recall: Tail-based Sampling"},
+{word:"Mitigate First", freq:4, domain:"cd-eval", desc:"Scenario recall: Mitigate First"},
+{word:"Cache-safe Clearing", freq:4, domain:"cd-eval", desc:"Scenario recall: Cache-safe Clearing"},
 {word:"Bounded Agent Loop", freq:5, domain:"cd-agents", desc:"Iteration cap, deadline, try/finally, one finalise()"},
 {word:"stop_reason Handling", freq:5, domain:"cd-agents", desc:"tool_use continue, end_turn finish, max_tokens incomplete, refusal surface"},
 {word:"tool_result + is_error", freq:4, domain:"cd-agents", desc:"Answer every tool_use_id; structured error detail"},

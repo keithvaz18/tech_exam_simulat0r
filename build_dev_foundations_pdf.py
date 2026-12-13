@@ -24,3 +24,5 @@ for n, q in enumerate(bank, 1):
     blk.append(Spacer(1, 4)); story.append(KeepTogether(blk))
 SimpleDocTemplate(str(DOCS / f'{stem}_answers.pdf'), pagesize=A4, rightMargin=16*mm, leftMargin=16*mm, topMargin=15*mm, bottomMargin=15*mm).build(story)
 print(stem, len(bank), 'questions;', patterns, 'unique answers')
+import exam_extras
+exam_extras.append('claude_developer')
