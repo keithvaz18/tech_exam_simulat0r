@@ -186,10 +186,58 @@ The last pages of `claude_architect_answers.pdf` hold the correlator (truncation
 | 5.3 | 383, 384 |
 | 3.4 | 385, 386 |
 
+## Last-minute memory sheet
+
+```text
+Claude Architect Foundations
+├─ Resume → checkpoint · changed-file diff · inject findings · task ledger
+├─ Subagents → self-contained: objective, sources, tools, output schema
+├─ Patterns → parallel = independent · sequential = dependent · coordinator = delegate + synthesise
+├─ Refinement → example · exact failure · targeted feedback · re-check
+├─ Claude Code → CLAUDE.md/rules guide · Skills reuse · hooks automate · permissions restrict · context: fork isolates
+├─ Tools → Grep content · Glob names · Read file · Bash commands · MCP scope, ${ENV_VAR}, discovery
+├─ Quality → nullable not invented · low confidence + impact = human · keep conflicting sources
+└─ Traps → name stale files · pass metadata, not prose · fork sees no history · --tools restricts, --allowedTools approves · date and definition before calling a conflict
+   + Also drill → map every loop exit · deny or hook for guarantees · @ for one-off, CLAUDE.md for every session · honour human requests · any = some tool, named = that tool
+```
+
+Multiple-answer practice questions: 391–398.
+
+## Harder scenario drill
+
+| Topic | Practice question IDs |
+|---|---|
+| Session resumption | 399, 400 |
+| Subagent prompts | 401, 402 |
+| State persistence | 403 |
+| Orchestration patterns | 404, 405 |
+| Iterative refinement | 406, 407 |
+| Review configuration | 408 |
+| context: fork | 409, 410 |
+| Test generation | 411 |
+| Configuration mechanisms | 412, 413 |
+| Synthesis uncertainty | 414, 415 |
+
+## First-attempt scenario drill
+
+| Topic | Practice question IDs |
+|---|---|
+| Orchestration safeguards | 416, 417 |
+| Enforce vs advise | 418, 419 |
+| Project context method | 420, 421 |
+| Escalation criteria | 422, 423 |
+| tool_choice | 424, 425 |
+| Prerequisite sequencing | 426 |
+| Plan mode | 427 |
+| Extraction schemas | 428 |
+| Codebase exploration | 429 |
+| Stateless API | 430 |
+| Tool descriptions | 431 |
+
 ## Source coverage
 
 - Question bank: `questionBank_claude_architect.js`
-- Questions in source bank: **382**
+- Questions in source bank: **423**
 - Consolidated recall cards: **37**
 - Recall cards are representative study aids derived from the supplied question bank, not an official exam blueprint.
 
@@ -200,7 +248,7 @@ The last pages of `claude_architect_answers.pdf` hold the correlator (truncation
 **Exam facts:** 60 items · 4 scenarios drawn from a bank of 6 · 120 min · pass = scaled **720 / 1000** · $125 · valid 12 months.
 The exam rewards **judgment about tradeoffs**: pick the *proportionate, root-cause* fix, and prefer **deterministic enforcement** over hopeful prompting.
 
-**Practice simulator coverage:** expanded to 382 curated questions (204 core + 40 API/SDK/MCP recall + 21 CI/CD onboarding and repo config + 57 score-report revision + 15 second-score-report gap questions; 17 paraphrase duplicates removed in total; their ids are intentionally unused so every other id stays stable; 23 exam-guide questions added as ids 322+) plus a refreshed 100-question priority set (`hotsQuestions`). The Hot 100 follows the official blueprint: Agentic Architecture 27, Tool Design & MCP 18, Claude Code 20, Prompt & Structured Output 20, and Context & Reliability 15. This is a preparation bank, not a representation of the live exam item count.
+**Practice simulator coverage:** expanded to 423 curated questions (204 core + 40 API/SDK/MCP recall + 21 CI/CD onboarding and repo config + 57 score-report revision + 15 second-score-report gap questions; 17 paraphrase duplicates removed in total; their ids are intentionally unused so every other id stays stable; 23 exam-guide questions added as ids 322+) plus a refreshed 100-question priority set (`hotsQuestions`). The Hot 100 follows the official blueprint: Agentic Architecture 27, Tool Design & MCP 18, Claude Code 20, Prompt & Structured Output 20, and Context & Reliability 15. This is a preparation bank, not a representation of the live exam item count.
 
 | # | Domain | Weight |
 | - | ------ | ------ |
@@ -754,9 +802,9 @@ Fine-tuning · API auth/billing · MCP hosting/infra · Claude internals · RLHF
 
 ## Practice bank and simulator files
 
-- `questionBank_claude_architect.js` contains 382 multiple-choice questions with stable zero-based IDs (ids 37, 152, 164, 171, 187, 299, 307 and 308 were removed as duplicates and are not reused), difficulty, official blueprint category, four options, answer index, and rationale.
+- `questionBank_claude_architect.js` contains 423 multiple-choice questions with stable zero-based IDs (ids 37, 152, 164, 171, 187, 299, 307 and 308 were removed as duplicates and are not reused), difficulty, official blueprint category, four options, answer index, and rationale.
 - `hotsQuestions` contains 100 unique zero-based indices, weighted to the five official domains and ordered by priority. Keep these as array indices; if the bank is reordered, regenerate the list.
 - `claude_architect_detailed_one_pager.png` is the companion visual quick reference for the five domains, scenario patterns, and root-cause fixes.
-- The exam guide states 60 live exam items, four scenarios selected from a bank of six, 120 minutes, and a scaled passing score of 720/1000. The 382-question bank is supplemental practice content.
+- The exam guide states 60 live exam items, four scenarios selected from a bank of six, 120 minutes, and a scaled passing score of 720/1000. The 423-question bank is supplemental practice content.
 
 **Preparation approach:** prioritize the Hot 100, explain why each distractor is wrong, and practice selecting the smallest deterministic fix that addresses the actual failure. Then complete all remaining questions and review scenario-based questions by domain. The current official exam guide remains authoritative if exam details change.

@@ -38,14 +38,14 @@ The eight Developer Professional score-report domains, weakest first, with the p
 
 | Objective | Key recall | Practice question IDs |
 |---|---|---|
-| Evaluation Engineering and Quality Assurance (29%) | Held-out set never used for tuning; rubric-based judge calibrated to human labels; repeat runs and compare to variance; per-slice metrics; grade tool trajectories; field-level extraction metrics; few-shot examples stay out of the eval set; gate releases on a golden set. | 66-68, 101, 109, 131-137, 149, 166-169, 185 |
-| Production Integration, Reliability, and Knowledge Grounding (33%) | Backoff with jitter + retry-after + concurrency cap; idempotency keys for side effects; tested fallback path; custom_id to join batch results; answer only from retrieved passages with a not-found path; version/date metadata and citations; stateless history; typed MCP errors. | 64, 80-89, 91-92, 97, 103, 105-107, 113, 118-123, 148, 155-162, 181-183, 196, 200, 223 |
-| Advanced Agent Architecture and Orchestration (70%) | Code-owned loop with caps and deadline; compact structured subagent results; handle partial failure; depth, step and spend limits against delegation loops; escalate on explicit request or policy gap; single agent when work is sequential. | 61-63, 76-79, 95-96, 98-100, 114-117, 151-154, 180, 192, 197-199, 208-210, 224-227 |
-| Observability and Production Monitoring (71%) | Trace ID across every model and tool call; latency percentiles, tokens, cache ratio, tool error rate and stop_reason mix by prompt version; alert on max_tokens spikes; stratified online quality sampling; redact PII in logs. | 112, 124-127, 163-164, 178, 184, 201, 219-222 |
-| Runtime Guardrails and Production Security (71%) | Retrieved content is untrusted data; least-privilege tools; code-enforced approval for destructive or outbound actions; validate model-generated paths and arguments; read-only database roles; rate limits and spend caps; deny rules and hooks over CLAUDE.md. | 69-70, 72, 108, 140-143, 150, 171-174, 188, 193, 195 |
-| Advanced Debugging and Incident Response (83%) | Mitigate first by rolling back a versioned prompt, then replay; change one factor at a time (prompt vs model); read the trace for arguments and errors; pin model versions; a truncated tool_use is incomplete. | 63, 102, 110, 128-130, 165, 179, 202-203 |
-| Agent Fleet Operations for Software Delivery (83%) | Headless/print mode with structured output, allowed tools and turn limits; one worktree or branch per session; branch protection, CI and human review; scoped credentials; shared hooks and CI rules; per-run records to a central store. | 71, 73-75, 90, 93, 111, 144-147, 175-177, 189-191, 194, 207, 211-218 |
-| Cost and Latency Optimization at Scale (100%) | Batches for non-urgent bulk work; cheapest tier that passes the golden set; stable cached prefix first; stream for time to first token; count tokens before large requests. | 102, 104-105, 138-139, 170, 186-187, 204-206 |
+| Evaluation Engineering and Quality Assurance | Held-out set never used for tuning; rubric-based judge calibrated to human labels; repeat runs and compare to variance; per-slice metrics; grade tool trajectories; field-level extraction metrics; few-shot examples stay out of the eval set; gate releases on a golden set. | 66-68, 101, 109, 131-137, 149, 166-169, 185 |
+| Production Integration, Reliability, and Knowledge Grounding | Backoff with jitter + retry-after + concurrency cap; idempotency keys for side effects; tested fallback path; custom_id to join batch results; answer only from retrieved passages with a not-found path; version/date metadata and citations; stateless history; typed MCP errors. | 64, 80-89, 91-92, 97, 103, 105-107, 113, 118-123, 148, 155-162, 181-183, 196, 200, 223, 236-241, 254-259 |
+| Advanced Agent Architecture and Orchestration | Code-owned loop with caps and deadline; compact structured subagent results; handle partial failure; depth, step and spend limits against delegation loops; escalate on explicit request or policy gap; single agent when work is sequential. | 61-63, 76-79, 95-96, 98-100, 114-117, 151-154, 180, 192, 197-199, 208-210, 224-227, 260-263 |
+| Observability and Production Monitoring | Trace ID across every model and tool call; latency percentiles, tokens, cache ratio, tool error rate and stop_reason mix by prompt version; alert on max_tokens spikes; stratified online quality sampling; redact PII in logs. | 112, 124-127, 163-164, 178, 184, 201, 219-222 |
+| Runtime Guardrails and Production Security | Retrieved content is untrusted data; least-privilege tools; code-enforced approval for destructive or outbound actions; validate model-generated paths and arguments; read-only database roles; rate limits and spend caps; deny rules and hooks over CLAUDE.md. | 69-70, 72, 108, 140-143, 150, 171-174, 188, 193, 195, 264-267 |
+| Advanced Debugging and Incident Response | Mitigate first by rolling back a versioned prompt, then replay; change one factor at a time (prompt vs model); read the trace for arguments and errors; pin model versions; a truncated tool_use is incomplete. | 63, 102, 110, 128-130, 165, 179, 202-203, 250-253 |
+| Agent Fleet Operations for Software Delivery | Headless/print mode with structured output, allowed tools and turn limits; one worktree or branch per session; branch protection, CI and human review; scoped credentials; shared hooks and CI rules; per-run records to a central store. | 71, 73-75, 90, 93, 111, 144-147, 175-177, 189-191, 194, 207, 211-218, 242-245 |
+| Cost and Latency Optimization at Scale | Batches for non-urgent bulk work; cheapest tier that passes the golden set; stable cached prefix first; stream for time to first token; count tokens before large requests. | 102, 104-105, 138-139, 170, 186-187, 204-206, 246-249 |
 
 <!-- REVISION-PRIORITIES:END -->
 
@@ -159,19 +159,57 @@ Weights as reported by exam-prep sources citing the guide; confirm in the offici
 | 3.3 | 221, 222 |
 | 2.3 | 223 |
 
+## Last-minute memory sheet
+
+```text
+Claude Developer Professional
+├─ Evaluation → dataset · ground truth · precision/recall/F1 · judge rubric · regression
+├─ Grounding → retrieve · hybrid search · rerank · cite · abstain
+├─ Reliability → backoff · timeout · breaker · idempotency · dead-letter queue · checkpoint
+├─ Observability → logs · metrics · traces · correlation ID · SLO alerts
+├─ Incidents → detect · triage · diagnose · mitigate · resolve · postmortem
+├─ Cost → model tier · caching · batching · cost per successful task
+├─ Security and fleet → least privilege · untrusted input · approval · isolation · tests before merge
+├─ Drill first → integration and grounding
+│    valid version by metadata · keyword + vector · token limits · mid-stream error = incomplete · timeout = unknown · retry in one layer
+├─ Then fleet → cap work in review · stop cross-run loops · version and stage Skills · remove unneeded credentials
+├─ Then cost → cache needs reuse within TTL · batch only if no one waits · cost per successful task · history accumulates
+└─ Then debugging → one factor at a time · every tool_use gets a result · one customer = their data path · check stop_reason
+   + Persistent gaps → chunk keeps exceptions · rerank wide then narrow · allow not-found · idempotent consumers · per-subtask status · authorise as the user
+```
+
+Multiple-answer practice questions: 228–235.
+
+## Weak-domain scenario drill
+
+| Order | Domain | Practice question IDs |
+|---|---|---|
+| 1 | Integration, reliability, grounding | 236-241 |
+| 2 | Agent fleet operations | 242-245 |
+| 3 | Cost and latency | 246-249 |
+| 4 | Debugging and incidents | 250-253 |
+
+## Persistent weak areas drill
+
+| Order | Domain | Practice question IDs |
+|---|---|---|
+| 1 | Integration, reliability, grounding | 254-259 |
+| 2 | Agent architecture | 260-263 |
+| 3 | Guardrails and security | 264-267 |
+
 ## Source coverage
 
 - Question bank: `questionBank_claude_developer_professional.js`
-- Questions in source bank: **225**
+- Questions in source bank: **265**
 - Consolidated recall cards: **37**
 - Recall cards are representative study aids derived from the supplied question bank, not an official exam blueprint.
 
 ---
 
-This professional practice guide extends the simulator's **Claude Certified Developer – Foundations** guide. The image above intentionally reuses the foundation reference graphic; the professional assessment is a separate, deeper 225-question practice bank.
+This professional practice guide extends the simulator's **Claude Certified Developer – Foundations** guide. The image above intentionally reuses the foundation reference graphic; the professional assessment is a separate, deeper 265-question practice bank.
 
 ## Practice exam format
-- **225 professional-level practice MCQs** in the simulator bank.
+- **265 professional-level practice MCQs** in the simulator bank.
 - Questions emphasize API integration, production software engineering, agent-loop implementation, Claude Code workflows, context/output handling, security and evaluation, plus observability, incident response, cost and latency, and agent fleet operations.
 - This is a preparation resource, not an official Anthropic exam or a claim about live exam item count, scoring, price or blueprint. The eight domain names below come from a candidate score report; weights and the official blueprint were not independently verified.
 
@@ -213,9 +251,13 @@ Questions 61–98 were added as targeted revision drills (see the Revision prior
 Questions 99–113 are extra scenario questions on topics the earlier bank covered thinly: coordinator state ownership, external scratchpads, LLM-judge bias, deployment surface, circuit breakers, context management for long runs, model version pinning, MCP token passthrough and supply-chain risk, canary releases, PII-safe logging and citations. They are original practice questions, not live exam items.
 
 ## Blueprint-coverage questions
-Questions 114–227 fill gaps against the eight score-report domains, in order: agent architecture (114–117), integration, reliability and grounding (118–123), observability (124–127), debugging and incident response (128–130), evaluation engineering (131–137), cost and latency (138–139), runtime guardrails and security (140–143) and agent fleet operations (144–147). Questions 148–177 were added after auditing the Developer Professional exam guide v1.0: its three official sample questions (148–150) and blueprint skills that had zero or one question (circuit breakers, backpressure, remote MCP authentication, gateways, hybrid search and retrieval-stage diagnosis, cache diagnostics, judge drift, online evaluation, cost forecasting, sandboxing, guardrail tuning, red-teaming, workload identity, AI code review in shadow mode and organisation-wide configuration). Evaluation and integration/grounding have the most questions because they scored lowest (29% and 33%). Domain names come from the score report; no official blueprint was available, so treat the mapping as a study aid. Original practice questions, not live exam items.
+Questions 114–267 fill gaps against the eight score-report domains, in order: agent architecture (114–117), integration, reliability and grounding (118–123), observability (124–127), debugging and incident response (128–130), evaluation engineering (131–137), cost and latency (138–139), runtime guardrails and security (140–143) and agent fleet operations (144–147). Questions 148–177 were added after auditing the Developer Professional exam guide v1.0: its three official sample questions (148–150) and blueprint skills that had zero or one question (circuit breakers, backpressure, remote MCP authentication, gateways, hybrid search and retrieval-stage diagnosis, cache diagnostics, judge drift, online evaluation, cost forecasting, sandboxing, guardrail tuning, red-teaming, workload identity, AI code review in shadow mode and organisation-wide configuration). Evaluation and integration/grounding have the most questions because they scored lowest (29% and 33%). Domain names come from the score report; no official blueprint was available, so treat the mapping as a study aid. Original practice questions, not live exam items.
 
 ## Simulator
+
+
+
+
 
 
 

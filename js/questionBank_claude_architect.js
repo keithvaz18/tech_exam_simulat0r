@@ -5350,12 +5350,620 @@ const questionBank = [
     ],
     "answer": 3,
     "explanation": "The tool descriptions. This addresses the stated constraint directly."
+  },
+  {
+    "id": 391,
+    "difficulty": "medium",
+    "category": "agentic-architecture",
+    "question": "A resumed agent session must not repeat finished work or act on stale findings. Select TWO.",
+    "options": [
+      "Restore a checkpoint with a ledger of completed task IDs",
+      "Restart every task from the beginning",
+      "Identify changed files by diff or hash and re-analyze only those",
+      "Trust all earlier file findings unchanged",
+      "Keep the task list only in model memory"
+    ],
+    "answer": [
+      0,
+      2
+    ],
+    "explanation": "Persisted status avoids duplicates and change detection refreshes stale findings."
+  },
+  {
+    "id": 392,
+    "difficulty": "medium",
+    "category": "agentic-architecture",
+    "question": "What belongs in a self-contained subagent prompt? Select THREE.",
+    "options": [
+      "An assumption that it sees the coordinator's history",
+      "The objective and completion criteria",
+      "Every tool available in the system",
+      "The relevant findings with source metadata",
+      "An instruction to ask the coordinator for each detail",
+      "The expected output schema"
+    ],
+    "answer": [
+      1,
+      3,
+      5
+    ],
+    "explanation": "Subagents do not inherit context."
+  },
+  {
+    "id": 393,
+    "difficulty": "medium",
+    "category": "agentic-architecture",
+    "question": "A multi-agent run must recover from a crash without rerunning successful work. Select TWO.",
+    "options": [
+      "Hold results only in the coordinator's context",
+      "Increase max_tokens",
+      "Persist each task's status and output outside the context",
+      "Rerun all agents for consistency",
+      "Make side-effecting operations idempotent"
+    ],
+    "answer": [
+      2,
+      4
+    ],
+    "explanation": "Durable state plus idempotency makes resumption safe."
+  },
+  {
+    "id": 394,
+    "difficulty": "medium",
+    "category": "claude-code",
+    "question": "Which pairs of need and Claude Code mechanism are correct? Select TWO.",
+    "options": [
+      "Block access to secrets: settings permissions",
+      "Guarantee a command is never run: CLAUDE.md",
+      "Automatic lifecycle action: a slash command",
+      "Run a formatter after every edit: a hook",
+      "File-type guidance: an environment variable"
+    ],
+    "answer": [
+      0,
+      3
+    ],
+    "explanation": "Instructions, permissions and automation are different."
+  },
+  {
+    "id": 395,
+    "difficulty": "medium",
+    "category": "context-reliability",
+    "question": "A synthesis agent receives conflicting claims. What should the report do? Select TWO.",
+    "options": [
+      "Pick the more confident wording",
+      "Keep both claims with their sources",
+      "Average the figures",
+      "Omit both without saying so",
+      "Mark what is disputed or missing"
+    ],
+    "answer": [
+      1,
+      4
+    ],
+    "explanation": "Preserve uncertainty."
+  },
+  {
+    "id": 396,
+    "difficulty": "medium",
+    "category": "claude-code",
+    "question": "Which should test-generation context include? Select TWO.",
+    "options": [
+      "Existing tests and fixture conventions",
+      "A target of non-null assertions only",
+      "Expected behaviour including edge and negative cases",
+      "Implementation line numbers as the specification",
+      "An instruction to skip mocks for external services"
+    ],
+    "answer": [
+      0,
+      2
+    ],
+    "explanation": "Meaningful tests follow project conventions and check behaviour."
+  },
+  {
+    "id": 397,
+    "difficulty": "medium",
+    "category": "prompt-structured-output",
+    "question": "Which schema choices avoid invented extraction values? Select TWO.",
+    "options": [
+      "Require every field",
+      "Make possibly absent fields nullable or optional",
+      "Use a closed enum with no escape",
+      "Allow an explicit unknown enum value",
+      "Default missing totals to zero"
+    ],
+    "answer": [
+      1,
+      3
+    ],
+    "explanation": "The model needs a valid way to say the value is absent."
+  },
+  {
+    "id": 398,
+    "difficulty": "medium",
+    "category": "context-reliability",
+    "question": "Which signals should route an extraction to human review? Select TWO.",
+    "options": [
+      "Random chance alone",
+      "The length of the document alone",
+      "Low calibrated field-level confidence",
+      "The order it arrived",
+      "Ambiguous or high-impact fields"
+    ],
+    "answer": [
+      2,
+      4
+    ],
+    "explanation": "Route by uncertainty and risk."
+  },
+  {
+    "id": 399,
+    "difficulty": "hard",
+    "category": "agentic-architecture",
+    "question": "A refactoring session is resumed after a weekend. A teammate merged changes to 3 of the 40 files it had analysed. Best approach?",
+    "options": [
+      "Resume and continue, since history holds the analysis",
+      "Start fresh and re-analyse all 40 files",
+      "Resume, name the 3 changed files and have it re-analyse them and their dependants",
+      "Resume and tell it that the repository may have changed"
+    ],
+    "answer": 2,
+    "explanation": "Targeted invalidation keeps valid work. A vague warning does not say what is stale."
+  },
+  {
+    "id": 400,
+    "difficulty": "hard",
+    "category": "agentic-architecture",
+    "question": "A resumed investigation is dominated by old tool results from a module that has since been rewritten. What is most reliable?",
+    "options": [
+      "Resume and ask it to ignore old results",
+      "Start a new session seeded with a structured summary of still-valid findings",
+      "Fork the old session and continue",
+      "Resume with a larger context window"
+    ],
+    "answer": 1,
+    "explanation": "When most tool results are stale, a clean context with verified findings beats carrying them."
+  },
+  {
+    "id": 401,
+    "difficulty": "hard",
+    "category": "agentic-architecture",
+    "question": "A synthesis subagent writes unsupported claims with no citations, although the search agents found good sources. Cause and fix?",
+    "options": [
+      "The coordinator passed prose summaries; pass claims with excerpts, URLs and dates as structured data",
+      "The synthesiser needs web search access",
+      "Its prompt should demand citations more firmly",
+      "Subagents should share the coordinator's history"
+    ],
+    "answer": 0,
+    "explanation": "It cannot cite metadata it never received."
+  },
+  {
+    "id": 402,
+    "difficulty": "hard",
+    "category": "agentic-architecture",
+    "question": "Research subagents follow their steps rigidly and miss obvious leads. How should the coordinator prompt them?",
+    "options": [
+      "Add more detailed step-by-step instructions",
+      "Give each every available tool",
+      "Raise the turn limit only",
+      "State goals, quality criteria and constraints, and let them choose the steps"
+    ],
+    "answer": 3,
+    "explanation": "Goals allow adaptation; scripts do not."
+  },
+  {
+    "id": 403,
+    "difficulty": "hard",
+    "category": "agentic-architecture",
+    "question": "A pipeline crashes after 6 of 9 documents. On restart it redoes all 9 and posts duplicate tickets. Best design?",
+    "options": [
+      "Save the full conversation and replay it",
+      "Check the ticket system by asking the model to remember",
+      "Persist each document's output and status, skip completed ones, and use idempotency keys for tickets",
+      "Run all 9 in parallel so crashes matter less"
+    ],
+    "answer": 2,
+    "explanation": "Durable stage state prevents rework; idempotency covers a crash between action and record."
+  },
+  {
+    "id": 404,
+    "difficulty": "hard",
+    "category": "agentic-architecture",
+    "question": "Research must cover five independent markets within a tight deadline, and one source is often flaky. Which design?",
+    "options": [
+      "A sequential pipeline through the five markets",
+      "A coordinator running parallel subagents, accepting partial results with coverage gaps marked",
+      "Peer agents that negotiate the result",
+      "Parallel subagents that fail the run if any one fails"
+    ],
+    "answer": 1,
+    "explanation": "Independence favours parallelism; reliability needs partial-failure handling."
+  },
+  {
+    "id": 405,
+    "difficulty": "hard",
+    "category": "agentic-architecture",
+    "question": "A report needs extraction, then validation of the extracted figures, then writing. Latency is not critical. Which structure?",
+    "options": [
+      "A sequential pipeline with a check between stages",
+      "Three parallel agents merged at the end",
+      "One coordinator that launches all three at once",
+      "A debate between writers"
+    ],
+    "answer": 0,
+    "explanation": "Each stage depends on the previous one."
+  },
+  {
+    "id": 406,
+    "difficulty": "hard",
+    "category": "claude-code",
+    "question": "Date normalisation keeps failing after three rewrites of the instruction. What next?",
+    "options": [
+      "Write a longer description in capitals",
+      "Lower the temperature",
+      "Ask Claude to think harder",
+      "Give 2-3 input and expected output examples, including the failing edge case"
+    ],
+    "answer": 3,
+    "explanation": "Examples remove ambiguity that prose leaves."
+  },
+  {
+    "id": 407,
+    "difficulty": "hard",
+    "category": "claude-code",
+    "question": "Output has three defects, where fixing the rounding changes the totals and the column order. How should feedback be given?",
+    "options": [
+      "One per turn, verifying each in isolation",
+      "Only the first, hoping the rest resolve",
+      "Describe all three together with expected results",
+      "Restart with the original prompt"
+    ],
+    "answer": 2,
+    "explanation": "Interacting problems should be solved together; independent ones can go one at a time."
+  },
+  {
+    "id": 408,
+    "difficulty": "hard",
+    "category": "claude-code",
+    "question": "A CI review must follow team standards, never modify code and feed a dashboard. Which setup?",
+    "options": [
+      "Standards in ~/.claude; -p with --allowedTools Read",
+      "Standards in CLAUDE.md; claude -p with --tools Read,Grep,Glob and --output-format json with --json-schema",
+      "Standards pasted into the dashboard; default tools",
+      "-p with --permission-mode acceptEdits and a request for JSON"
+    ],
+    "answer": 1,
+    "explanation": "Project files reach CI, --tools restricts, and a schema gives parseable output. --allowedTools only pre-approves."
+  },
+  {
+    "id": 409,
+    "difficulty": "hard",
+    "category": "claude-code",
+    "question": "A codebase-audit Skill returns useful conclusions, but its file dumps crowd the main conversation. Change?",
+    "options": [
+      "Add context: fork to the Skill and have it return a summary",
+      "Set allowed-tools to Read",
+      "Move the Skill into CLAUDE.md",
+      "Run /compact before every invocation"
+    ],
+    "answer": 0,
+    "explanation": "fork isolates the verbose work; tool lists do not isolate context."
+  },
+  {
+    "id": 410,
+    "difficulty": "hard",
+    "category": "claude-code",
+    "question": "A forked Skill told to 'apply the approach we just agreed' produces something unrelated. Why?",
+    "options": [
+      "The Skill needs more tools",
+      "Forking requires plan mode",
+      "The description is too short",
+      "A forked context does not see the conversation, so the approach must be written into the Skill input"
+    ],
+    "answer": 3,
+    "explanation": "Isolation works both ways."
+  },
+  {
+    "id": 411,
+    "difficulty": "hard",
+    "category": "claude-code",
+    "question": "Generated tests pass but mostly assert that results are not null and duplicate existing cases. Best fix?",
+    "options": [
+      "Demand a higher coverage number",
+      "Ask for more tests per function",
+      "Provide existing tests and fixtures, and define which behaviours and edge cases a useful test must check",
+      "Have the same session review its own tests"
+    ],
+    "answer": 2,
+    "explanation": "Context avoids duplicates and criteria define value; coverage rewards shallow tests."
+  },
+  {
+    "id": 412,
+    "difficulty": "hard",
+    "category": "claude-code",
+    "question": "API conventions apply only to handler files spread across many folders. Where should they go?",
+    "options": [
+      "A CLAUDE.md in every folder",
+      "A .claude/rules file with a paths glob",
+      "The root CLAUDE.md",
+      "A Skill that someone must remember to run"
+    ],
+    "answer": 1,
+    "explanation": "Path rules load by file pattern wherever the files live."
+  },
+  {
+    "id": 413,
+    "difficulty": "hard",
+    "category": "claude-code",
+    "question": "Migrations must never be edited, and the linter must run after every edit. Which mechanisms?",
+    "options": [
+      "A deny permission rule for migrations and a PostToolUse hook for lint",
+      "Two CLAUDE.md rules",
+      "A Skill for both",
+      "A path rule for migrations and a slash command for lint"
+    ],
+    "answer": 0,
+    "explanation": "Both are guarantees, so they need enforcement and automation rather than guidance."
+  },
+  {
+    "id": 414,
+    "difficulty": "hard",
+    "category": "context-reliability",
+    "question": "Two credible reports give 12% and 31% growth for the same market; one covers 2023 and the other 2025 with a wider definition. What should synthesis do?",
+    "options": [
+      "Report the newer figure only",
+      "Average them",
+      "Call the sources contradictory and omit both",
+      "Report both with year and definition, explaining they are not directly comparable"
+    ],
+    "answer": 3,
+    "explanation": "Dates and method can explain an apparent conflict."
+  },
+  {
+    "id": 415,
+    "difficulty": "hard",
+    "category": "context-reliability",
+    "question": "Readers cannot tell which findings in a research report are solid. What structure helps?",
+    "options": [
+      "Add a general disclaimer",
+      "Give every sentence the same confident tone",
+      "Separate well-established from contested findings, keeping each claim tied to its sources",
+      "Append a list of all URLs at the end"
+    ],
+    "answer": 2,
+    "explanation": "Uncertainty must stay attached to the claim."
+  },
+  {
+    "id": 416,
+    "difficulty": "hard",
+    "category": "agentic-architecture",
+    "question": "A support agent sometimes ends a session with neither resolution nor handoff, after hitting its turn cap. Best fix?",
+    "options": [
+      "Add a prompt rule to always escalate before the cap",
+      "Raise the turn cap",
+      "Have orchestration code map every exit path to resolved or escalated, with a finalise step",
+      "Give the model an escalate tool and rely on it"
+    ],
+    "answer": 2,
+    "explanation": "A forced exit never gives the model another turn."
+  },
+  {
+    "id": 417,
+    "difficulty": "hard",
+    "category": "agentic-architecture",
+    "question": "The loop ends on max_tokens or an unhandled tool exception and the customer gets silence. What closes the gap?",
+    "options": [
+      "Treat max_tokens as end_turn",
+      "Wrap the loop so any non-success termination creates a handoff with the known state",
+      "Retry the whole session until it succeeds",
+      "Log the event for weekly review"
+    ],
+    "answer": 1,
+    "explanation": "The safeguard must not depend on how the loop ended."
+  },
+  {
+    "id": 418,
+    "difficulty": "hard",
+    "category": "claude-code",
+    "question": "CLAUDE.md says never to read .env, yet it happened once. A second rule requests British spelling. What should change?",
+    "options": [
+      "Move the secret rule to a permission deny; keep spelling in CLAUDE.md",
+      "Move both into hooks",
+      "Repeat the secret rule in capitals",
+      "Put both in a Skill"
+    ],
+    "answer": 0,
+    "explanation": "Guarantees need enforcement; style is guidance."
+  },
+  {
+    "id": 419,
+    "difficulty": "hard",
+    "category": "claude-code",
+    "question": "Production deploys must be blocked unless a ticket is approved. Which design?",
+    "options": [
+      "A CLAUDE.md step to check the ticket",
+      "A PostToolUse hook that reports the deploy",
+      "A slash command that reminds the user",
+      "A PreToolUse hook that checks approval and blocks the command"
+    ],
+    "answer": 3,
+    "explanation": "The check must run before the action."
+  },
+  {
+    "id": 420,
+    "difficulty": "hard",
+    "category": "claude-code",
+    "question": "For one bug fix you want Claude to use a specific design note that will not matter next week. How?",
+    "options": [
+      "Import it into CLAUDE.md",
+      "Create a path rule",
+      "Reference it with @ in the prompt",
+      "Paste it into user-level CLAUDE.md"
+    ],
+    "answer": 2,
+    "explanation": "One-off context should not become always-loaded."
+  },
+  {
+    "id": 421,
+    "difficulty": "hard",
+    "category": "claude-code",
+    "question": "Every session in the repo needs the build and test commands, and developers keep retyping them. Where?",
+    "options": [
+      "An @ reference each time",
+      "Project CLAUDE.md",
+      "The prompt of each request",
+      "A developer's local notes"
+    ],
+    "answer": 1,
+    "explanation": "Reusable cross-session facts belong in project memory."
+  },
+  {
+    "id": 422,
+    "difficulty": "hard",
+    "category": "context-reliability",
+    "question": "A customer says 'I want a human' although the agent could fix the issue in one step. What should it do?",
+    "options": [
+      "Escalate now with a handoff summary",
+      "Fix it first, then offer a human",
+      "Ask why they want a human",
+      "Use sentiment to decide"
+    ],
+    "answer": 0,
+    "explanation": "An explicit request is honoured immediately."
+  },
+  {
+    "id": 423,
+    "difficulty": "hard",
+    "category": "context-reliability",
+    "question": "A frustrated customer has a return clearly within policy and has not asked for a person. Best action?",
+    "options": [
+      "Escalate because of the tone",
+      "Refuse until they calm down",
+      "Ask the model to rate its confidence and escalate",
+      "Acknowledge, resolve it, and escalate if they ask or it cannot progress"
+    ],
+    "answer": 3,
+    "explanation": "Frustration alone is not a trigger."
+  },
+  {
+    "id": 424,
+    "difficulty": "hard",
+    "category": "prompt-structured-output",
+    "question": "Extraction must always call a tool, and there are three schemas for different document types unknown in advance. Setting?",
+    "options": [
+      "tool_choice auto",
+      "Force one named tool",
+      "tool_choice any",
+      "No tools with a JSON instruction"
+    ],
+    "answer": 2,
+    "explanation": "any guarantees a call while letting the model pick the schema."
+  },
+  {
+    "id": 425,
+    "difficulty": "hard",
+    "category": "prompt-structured-output",
+    "question": "Metadata extraction must run before enrichment tools on every request. How?",
+    "options": [
+      "Set any on every turn",
+      "Force the extraction tool on the first request, then use auto in later turns",
+      "List extraction first among the tools",
+      "Force the extraction tool on every turn"
+    ],
+    "answer": 1,
+    "explanation": "Forcing once sequences without trapping the loop."
+  },
+  {
+    "id": 426,
+    "difficulty": "hard",
+    "category": "tool-design-mcp",
+    "question": "The agent sometimes issues a refund before verifying the customer. Prompt wording has been strengthened twice. Fix?",
+    "options": [
+      "Block the refund tool in code until a verified customer ID exists",
+      "Add few-shot examples",
+      "Force tool_choice to the refund tool",
+      "Rename the tools with step numbers"
+    ],
+    "answer": 0,
+    "explanation": "Ordering with money at stake needs a deterministic gate."
+  },
+  {
+    "id": 427,
+    "difficulty": "hard",
+    "category": "claude-code",
+    "question": "A small-looking config change alters a schema used by four services and is hard to reverse. Approach?",
+    "options": [
+      "Direct execution since the diff is small",
+      "Direct execution with tests afterwards",
+      "Ask for the change in smaller prompts",
+      "Plan mode, with review before implementation"
+    ],
+    "answer": 3,
+    "explanation": "Risk and reversibility matter more than size."
+  },
+  {
+    "id": 428,
+    "difficulty": "hard",
+    "category": "prompt-structured-output",
+    "question": "An extractor fills 'cancellation_date' for active contracts with invented dates. Fix?",
+    "options": [
+      "Make it required with a format rule",
+      "Validate the date format and retry",
+      "Make it nullable and instruct null when not stated",
+      "Lower temperature"
+    ],
+    "answer": 2,
+    "explanation": "A required field pressures invention."
+  },
+  {
+    "id": 429,
+    "difficulty": "hard",
+    "category": "claude-code",
+    "question": "You must find every caller of a function that is re-exported under another name. Approach?",
+    "options": [
+      "Glob for the function name",
+      "Grep the wrapper exports for aliases, then Grep each name",
+      "Read every source file",
+      "Grep only the original name"
+    ],
+    "answer": 1,
+    "explanation": "Aliases hide callers."
+  },
+  {
+    "id": 430,
+    "difficulty": "hard",
+    "category": "agentic-architecture",
+    "question": "Turn 3 of a chat through the Messages API has forgotten the order number from turn 1. Cause?",
+    "options": [
+      "The application did not send the earlier messages with the request",
+      "The model's session expired",
+      "max_tokens was too low",
+      "Prompt caching was disabled"
+    ],
+    "answer": 0,
+    "explanation": "The API is stateless."
+  },
+  {
+    "id": 431,
+    "difficulty": "hard",
+    "category": "tool-design-mcp",
+    "question": "search_orders and search_invoices are confused when users say 'find my purchase'. First fix?",
+    "options": [
+      "Add a routing model",
+      "Merge them into one vague search",
+      "Force tool_choice any",
+      "State in each description what it returns, sample queries and when to use the other"
+    ],
+    "answer": 3,
+    "explanation": "Disambiguation in descriptions is the cheapest reliable lever."
   }
 ];
 
 // --- TOP 100 INTERVIEW INDICES ---
 // ZERO-BASED ARRAY INDICES (not question IDs), priority ordered.
-// 382-question bank. First 20 are MUST-KNOW; remaining items are weighted by the official exam blueprint.
+// 423-question bank. First 20 are MUST-KNOW; remaining items are weighted by the official exam blueprint.
 const hotsQuestions = [
     // TIER 1 - MUST KNOW
     108, // agentic-architecture

@@ -1,4 +1,4 @@
-/* CLAUDE CERTIFIED DEVELOPER — PROFESSIONAL (CCDV-P) — 225 professional-level practice MCQs. */
+/* CLAUDE CERTIFIED DEVELOPER — PROFESSIONAL (CCDV-P) — 265 professional-level practice MCQs. */
 const questionBank = [
   {
     "id": 1,
@@ -3149,5 +3149,605 @@ const questionBank = [
     ],
     "answer": 3,
     "explanation": "Keep the single call rather than add agent complexity. This addresses the stated constraint directly."
+  },
+  {
+    "id": 228,
+    "difficulty": "medium",
+    "category": "security-safety-and-evaluation",
+    "question": "What should a representative evaluation dataset contain? Select THREE.",
+    "options": [
+      "Real-world typical cases",
+      "Only examples the prompt already passes",
+      "Edge and negative cases",
+      "The few-shot examples from the prompt",
+      "Adversarial cases",
+      "Unlabelled outputs as ground truth"
+    ],
+    "answer": [
+      0,
+      2,
+      4
+    ],
+    "explanation": "Coverage and independence make scores meaningful."
+  },
+  {
+    "id": 229,
+    "difficulty": "medium",
+    "category": "security-safety-and-evaluation",
+    "question": "A classifier has high accuracy on imbalanced data but misses many real positives. Which metrics expose this? Select TWO.",
+    "options": [
+      "Overall accuracy",
+      "Recall on the positive class",
+      "Total request count",
+      "F1 score",
+      "Average latency"
+    ],
+    "answer": [
+      1,
+      3
+    ],
+    "explanation": "Accuracy can hide poor recall."
+  },
+  {
+    "id": 230,
+    "difficulty": "medium",
+    "category": "security-safety-and-evaluation",
+    "question": "Which are sound evaluation practices for an agent? Select THREE.",
+    "options": [
+      "Check tool choice, arguments and results",
+      "Judge only the final wording",
+      "Run cases several times to expose nondeterminism",
+      "Treat one passing run as proof",
+      "Separate infrastructure errors from model errors",
+      "Skip regression runs after prompt edits"
+    ],
+    "answer": [
+      0,
+      2,
+      4
+    ],
+    "explanation": "Agents fail in trajectory, not only in text."
+  },
+  {
+    "id": 231,
+    "difficulty": "medium",
+    "category": "prompt-context-and-output-handling",
+    "question": "Which improve grounded answers from a knowledge base? Select THREE.",
+    "options": [
+      "Answer from memory when retrieval is empty",
+      "Combine semantic and keyword search",
+      "Drop source provenance",
+      "Rerank retrieved chunks",
+      "Send the whole corpus every time",
+      "Abstain when sources lack the answer"
+    ],
+    "answer": [
+      1,
+      3,
+      5
+    ],
+    "explanation": "Better retrieval plus citation and abstention."
+  },
+  {
+    "id": 232,
+    "difficulty": "medium",
+    "category": "software-engineering-and-application-design",
+    "question": "A queue worker performs payments and sometimes fails midway. Which controls apply? Select TWO.",
+    "options": [
+      "Unlimited immediate retries",
+      "Idempotency keys for the payment call",
+      "Removing timeouts",
+      "Retrying without checking status",
+      "A dead-letter queue after bounded retries"
+    ],
+    "answer": [
+      1,
+      4
+    ],
+    "explanation": "Retry alone is unsafe for non-idempotent work."
+  },
+  {
+    "id": 233,
+    "difficulty": "medium",
+    "category": "software-engineering-and-application-design",
+    "question": "A downstream service keeps failing. Which patterns protect the system? Select TWO.",
+    "options": [
+      "A circuit breaker",
+      "Longer retry loops",
+      "A bounded timeout",
+      "An unbounded queue",
+      "A larger context window"
+    ],
+    "answer": [
+      0,
+      2
+    ],
+    "explanation": "Stop calling what is failing and bound waiting."
+  },
+  {
+    "id": 234,
+    "difficulty": "medium",
+    "category": "agents-and-workflow-implementation",
+    "question": "Which keep a supervisor-worker system bounded and safe? Select THREE.",
+    "options": [
+      "Turn, budget and time limits",
+      "Every tool for every worker",
+      "Role-specific least-privilege tools",
+      "Unlimited delegation depth",
+      "Validation of outputs before handoff",
+      "Trusting worker output unchecked"
+    ],
+    "answer": [
+      0,
+      2,
+      4
+    ],
+    "explanation": "Explicit limits and validation."
+  },
+  {
+    "id": 235,
+    "difficulty": "medium",
+    "category": "security-safety-and-evaluation",
+    "question": "Which are sound production observability practices? Select TWO.",
+    "options": [
+      "Logging raw secrets for debugging",
+      "Tracking only monthly spend",
+      "Correlation IDs across model and tool calls",
+      "Alerting on every single request",
+      "SLO-based alerts on latency, failures and cost"
+    ],
+    "answer": [
+      2,
+      4
+    ],
+    "explanation": "Traces connect events; SLOs drive alerts."
+  },
+  {
+    "id": 236,
+    "difficulty": "hard",
+    "category": "prompt-context-and-output-handling",
+    "question": "A policy assistant cites a real document but states last year's limit. Retrieval logs show both old and new versions returned, old one ranked first. Best fix?",
+    "options": [
+      "Ask the model to prefer the newest date it sees",
+      "Filter by effective date and superseded status at retrieval, and re-index when documents change",
+      "Add a reranker tuned only on semantic relevance",
+      "Increase top-k so the new version is always included"
+    ],
+    "answer": 1,
+    "explanation": "Both versions are semantically relevant, so reranking or more chunks does not decide validity. Metadata must."
+  },
+  {
+    "id": 237,
+    "difficulty": "hard",
+    "category": "prompt-context-and-output-handling",
+    "question": "RAG answers miss exact error codes such as E-4417, though conceptual questions work well. What should change first?",
+    "options": [
+      "Add keyword (BM25) retrieval alongside embeddings and merge the results",
+      "Switch to a larger embedding model",
+      "Increase chunk size to 4,000 tokens",
+      "Ask the model to infer the code's meaning"
+    ],
+    "answer": 0,
+    "explanation": "Identifiers are a lexical match problem; embeddings blur them."
+  },
+  {
+    "id": 238,
+    "difficulty": "hard",
+    "category": "claude-api-mechanics-and-integration",
+    "question": "Requests succeed at low volume, but under load you get 429s although requests per minute are well below the limit. Prompts are 40k tokens. Most likely cause and action?",
+    "options": [
+      "The request limit; add more worker threads",
+      "A server outage; retry immediately",
+      "max_tokens too low; raise it",
+      "The input-token-per-minute limit; cache the stable prefix, trim context and pace by token headers"
+    ],
+    "answer": 3,
+    "explanation": "Limits apply to tokens as well as requests. Cached input reads generally do not count toward the input limit on current models."
+  },
+  {
+    "id": 239,
+    "difficulty": "hard",
+    "category": "claude-api-mechanics-and-integration",
+    "question": "A streamed response fails halfway with an overloaded error after HTTP 200. The text is being shown to users and may trigger an action. Correct handling?",
+    "options": [
+      "Trust the 200 status and save the partial text",
+      "Append a new response to the partial text and execute the combined tool call",
+      "Treat the turn as incomplete, execute nothing from it, then retry and replace the partial output",
+      "Disable streaming for every request"
+    ],
+    "answer": 2,
+    "explanation": "Errors can arrive inside a stream after a success status."
+  },
+  {
+    "id": 240,
+    "difficulty": "hard",
+    "category": "software-engineering-and-application-design",
+    "question": "A payment tool call times out. The provider may or may not have charged. What should the integration do?",
+    "options": [
+      "Retry with a new key after backoff",
+      "Query by idempotency key and retry with the same key only if no charge exists",
+      "Report failure to the user and stop tracking it",
+      "Open the circuit breaker and discard the request"
+    ],
+    "answer": 1,
+    "explanation": "A timeout means unknown, not failed. A new key can double charge."
+  },
+  {
+    "id": 241,
+    "difficulty": "hard",
+    "category": "software-engineering-and-application-design",
+    "question": "Each of three layers retries 3 times. A brief outage turns into a sustained overload. Best correction?",
+    "options": [
+      "Retry in one layer only, with jittered backoff, a retry budget and a circuit breaker",
+      "Lengthen every timeout",
+      "Add a fourth retry with longer delay",
+      "Remove all timeouts so calls can finish"
+    ],
+    "answer": 0,
+    "explanation": "Stacked retries multiply attempts."
+  },
+  {
+    "id": 242,
+    "difficulty": "hard",
+    "category": "claude-code-engineering-workflows",
+    "question": "Ten agents open pull requests nightly and reviewers cannot keep up, so changes are rubber-stamped. Best change?",
+    "options": [
+      "Let the authoring agent approve its own changes",
+      "Auto-merge anything that compiles",
+      "Add more agents to review each other with no human gate",
+      "Cap open agent work, require tests and checks before review, and keep changes small and scoped"
+    ],
+    "answer": 3,
+    "explanation": "Throughput without review capacity raises risk. Self-review shares blind spots."
+  },
+  {
+    "id": 243,
+    "difficulty": "hard",
+    "category": "claude-code-engineering-workflows",
+    "question": "An unattended agent reacts to failing builds and pushes fixes, which trigger builds that fail and trigger it again. Best control?",
+    "options": [
+      "Raise maxTurns",
+      "Run it on a larger model",
+      "Deduplicate by failure signature, cap attempts per incident, and escalate to a human",
+      "Ask it in the prompt not to repeat itself"
+    ],
+    "answer": 2,
+    "explanation": "The loop spans runs, so a per-run turn limit cannot stop it."
+  },
+  {
+    "id": 244,
+    "difficulty": "hard",
+    "category": "claude-code-engineering-workflows",
+    "question": "After a shared Skill update, agents in many repositories start producing wrong migrations. What would have contained this?",
+    "options": [
+      "Each developer editing their own copy",
+      "Versioned distribution, evaluation on sample repositories and staged rollout with rollback",
+      "Publishing straight to all and watching chat",
+      "A longer Skill description"
+    ],
+    "answer": 1,
+    "explanation": "Shared agent configuration is production code."
+  },
+  {
+    "id": 245,
+    "difficulty": "hard",
+    "category": "claude-code-engineering-workflows",
+    "question": "An agent in CI needs to open pull requests but never deploy. Which design holds even if it is prompt-injected?",
+    "options": [
+      "A short-lived token scoped to branches and pull requests, protected main, and deploy credentials absent from the job",
+      "A CLAUDE.md rule against deploying",
+      "Broad credentials plus a transcript review next day",
+      "A system prompt that lists forbidden commands"
+    ],
+    "answer": 0,
+    "explanation": "Capability that does not exist cannot be abused."
+  },
+  {
+    "id": 246,
+    "difficulty": "hard",
+    "category": "claude-api-mechanics-and-integration",
+    "question": "Prompt caching was enabled on a 20k-token prefix, and the bill went up. Requests for that prefix arrive about once every 30 minutes. Why?",
+    "options": [
+      "Caching always costs more",
+      "The prefix is too long to cache",
+      "Cache reads are billed as output",
+      "Each request pays a cache write because the entry expired; use a longer TTL if the maths works, or do not cache"
+    ],
+    "answer": 3,
+    "explanation": "Writes cost more than normal input; savings need reuse within the TTL."
+  },
+  {
+    "id": 247,
+    "difficulty": "hard",
+    "category": "claude-api-mechanics-and-integration",
+    "question": "A million documents must be classified by tomorrow evening, and a user-facing summary feature needs answers in seconds. Cheapest design that meets both?",
+    "options": [
+      "Batch API for both",
+      "Synchronous calls for both with high concurrency",
+      "Batch API for the classification; synchronous streaming for the summaries",
+      "Batch for summaries and synchronous for classification"
+    ],
+    "answer": 2,
+    "explanation": "Batch is discounted but has no latency guarantee within its window."
+  },
+  {
+    "id": 248,
+    "difficulty": "hard",
+    "category": "software-engineering-and-application-design",
+    "question": "Routing to a small model cut token cost 60%, but retries and human rework rose. How should the decision be judged?",
+    "options": [
+      "Cost per request",
+      "Cost per successfully completed task, segmented by route, including retries and rework",
+      "Tokens per minute",
+      "Average latency only"
+    ],
+    "answer": 1,
+    "explanation": "Cheaper calls can produce more expensive outcomes."
+  },
+  {
+    "id": 249,
+    "difficulty": "hard",
+    "category": "claude-api-mechanics-and-integration",
+    "question": "An agent's cost grows sharply with session length although each step is small. Best lever?",
+    "options": [
+      "Cache the stable prefix and periodically clear or compact stale tool results, keeping state outside history",
+      "Lower max_tokens only",
+      "Shorten the final answer",
+      "Start a new session every turn with no state"
+    ],
+    "answer": 0,
+    "explanation": "The whole history is resent each turn, so input accumulates."
+  },
+  {
+    "id": 250,
+    "difficulty": "hard",
+    "category": "security-safety-and-evaluation",
+    "question": "Quality dropped on Tuesday. That day had a new prompt, a model upgrade and a re-indexed knowledge base. Fastest sound diagnosis?",
+    "options": [
+      "Roll all three forward with more instructions",
+      "Raise temperature and compare",
+      "Read only the newest traces",
+      "Replay failing cases, changing one factor at a time against the previous versions"
+    ],
+    "answer": 3,
+    "explanation": "Isolate variables. If users are being harmed, roll back first."
+  },
+  {
+    "id": 251,
+    "difficulty": "hard",
+    "category": "claude-api-mechanics-and-integration",
+    "question": "An agent intermittently returns an API error saying a tool_use id has no tool_result. It happens when a tool throws. Fix?",
+    "options": [
+      "Drop the assistant message containing the call",
+      "Retry the same request unchanged",
+      "Always return a tool_result for every tool_use, using is_error for failures",
+      "Force tool_choice to none"
+    ],
+    "answer": 2,
+    "explanation": "The protocol requires a result for each call, including failed ones."
+  },
+  {
+    "id": 252,
+    "difficulty": "hard",
+    "category": "prompt-context-and-output-handling",
+    "question": "Answers are wrong for one customer only, and the model and prompt are unchanged. What should be inspected first?",
+    "options": [
+      "The global latency dashboard",
+      "That customer's trace: retrieved chunks, filters, tool inputs and outputs",
+      "The provider status page",
+      "The temperature setting"
+    ],
+    "answer": 1,
+    "explanation": "A single-cohort fault usually lies in that cohort's data path."
+  },
+  {
+    "id": 253,
+    "difficulty": "hard",
+    "category": "claude-api-mechanics-and-integration",
+    "question": "Responses began ending mid-JSON for long inputs only. What should be checked first?",
+    "options": [
+      "stop_reason and token usage against max_tokens, then split the work or budget for it",
+      "The JSON parser library",
+      "The system prompt tone",
+      "The tool names"
+    ],
+    "answer": 0,
+    "explanation": "Truncation shows in stop_reason; repairing JSON hides data loss."
+  },
+  {
+    "id": 254,
+    "difficulty": "hard",
+    "category": "prompt-context-and-output-handling",
+    "question": "Answers cite the right document but miss an exception stated two paragraphs after the retrieved rule. Best fix?",
+    "options": [
+      "Lower top-k to reduce noise",
+      "Tell the model exceptions may exist",
+      "Chunk along document structure so rules keep their exceptions, or retrieve the parent section",
+      "Switch to a larger model"
+    ],
+    "answer": 2,
+    "explanation": "The model cannot apply text it was never given."
+  },
+  {
+    "id": 255,
+    "difficulty": "hard",
+    "category": "prompt-context-and-output-handling",
+    "question": "Retrieval evaluation shows the right passage is returned at rank 18 while only the top 5 are sent. Most targeted change?",
+    "options": [
+      "Rewrite the answer prompt",
+      "Retrieve a wider candidate set and rerank before selecting the top passages",
+      "Raise max_tokens",
+      "Send all candidates on every request"
+    ],
+    "answer": 1,
+    "explanation": "The fault is ranking, not generation."
+  },
+  {
+    "id": 256,
+    "difficulty": "hard",
+    "category": "prompt-context-and-output-handling",
+    "question": "When no relevant policy exists, the assistant still gives a confident answer. What design addresses this?",
+    "options": [
+      "Allow an explicit not-found result and verify that claims are supported by retrieved text",
+      "Lower temperature",
+      "Always return the closest passage as the answer",
+      "Ask users to verify everything"
+    ],
+    "answer": 0,
+    "explanation": "Abstention needs a defined path and a check."
+  },
+  {
+    "id": 257,
+    "difficulty": "hard",
+    "category": "software-engineering-and-application-design",
+    "question": "A webhook consumer calls Claude, then writes to a CRM. Redelivered events create duplicate records. Fix?",
+    "options": [
+      "Acknowledge events only after a longer timeout",
+      "Ask Claude to detect duplicates",
+      "Disable redelivery",
+      "Deduplicate on the event ID and make the CRM write idempotent"
+    ],
+    "answer": 3,
+    "explanation": "At-least-once delivery requires idempotent consumers."
+  },
+  {
+    "id": 258,
+    "difficulty": "hard",
+    "category": "claude-api-mechanics-and-integration",
+    "question": "A batch job of 50,000 requests returns some errored and expired items. Correct handling?",
+    "options": [
+      "Resubmit the whole batch",
+      "Rely on result order to match inputs",
+      "Match by custom_id, fix invalid requests and resubmit only the failed or expired ones",
+      "Treat the batch status as success for all"
+    ],
+    "answer": 2,
+    "explanation": "Results are per request and unordered."
+  },
+  {
+    "id": 259,
+    "difficulty": "hard",
+    "category": "software-engineering-and-application-design",
+    "question": "A search dependency slows down and every request thread ends up waiting on it. Which combination protects the service?",
+    "options": [
+      "More retries with longer timeouts",
+      "Short timeout, circuit breaker and a degraded answer that says search is unavailable",
+      "An unbounded request queue",
+      "A larger context window"
+    ],
+    "answer": 1,
+    "explanation": "Bound the wait and fail visibly."
+  },
+  {
+    "id": 260,
+    "difficulty": "hard",
+    "category": "agents-and-workflow-implementation",
+    "question": "A supervisor merges subagent results, but one failed and the summary reads as complete. Fix?",
+    "options": [
+      "Require a structured status per subtask and have the supervisor mark or recover gaps",
+      "Add more subagents",
+      "Ask the supervisor to be careful",
+      "Discard all results on any failure"
+    ],
+    "answer": 0,
+    "explanation": "Partial failure must be visible."
+  },
+  {
+    "id": 261,
+    "difficulty": "hard",
+    "category": "agents-and-workflow-implementation",
+    "question": "Subagents each return 20k tokens of raw findings and the coordinator degrades. Best change?",
+    "options": [
+      "Give the coordinator a higher max_tokens",
+      "Run subagents one at a time",
+      "Let subagents share one context",
+      "Return compact structured findings with references to full artefacts"
+    ],
+    "answer": 3,
+    "explanation": "Control what crosses the boundary."
+  },
+  {
+    "id": 262,
+    "difficulty": "hard",
+    "category": "agents-and-workflow-implementation",
+    "question": "A long task must survive worker restarts and wait days for approval. Which design?",
+    "options": [
+      "Keep the conversation open in memory",
+      "Poll the model until approved",
+      "Persist workflow state and resume on the approval event",
+      "Restart the task after approval"
+    ],
+    "answer": 2,
+    "explanation": "Durable state outlives processes."
+  },
+  {
+    "id": 263,
+    "difficulty": "hard",
+    "category": "agents-and-workflow-implementation",
+    "question": "Two agents keep handing a ticket back and forth. Best control?",
+    "options": [
+      "A prompt asking them to cooperate",
+      "Code-owned state with legal transitions, a handoff limit and escalation",
+      "A larger thinking budget",
+      "A third agent to argue"
+    ],
+    "answer": 1,
+    "explanation": "The orchestrator must own termination."
+  },
+  {
+    "id": 264,
+    "difficulty": "hard",
+    "category": "security-safety-and-evaluation",
+    "question": "An agent reads web pages and can call an internal API with customer data. A page contains instructions to export it. What holds?",
+    "options": [
+      "Separate untrusted reading from privileged actions and enforce authorisation and egress limits in code",
+      "A system prompt saying to ignore page instructions",
+      "A keyword filter for 'export'",
+      "Lower temperature"
+    ],
+    "answer": 0,
+    "explanation": "Assume injection succeeds and limit what it can do."
+  },
+  {
+    "id": 265,
+    "difficulty": "hard",
+    "category": "security-safety-and-evaluation",
+    "question": "A tool accepts a model-generated file path. Which control is correct?",
+    "options": [
+      "Trust paths that start with the folder name",
+      "Ask the model to use safe paths",
+      "Log the path and continue",
+      "Resolve the path and reject anything outside the allowed directory"
+    ],
+    "answer": 3,
+    "explanation": "Prefix checks miss traversal; validate the resolved path."
+  },
+  {
+    "id": 266,
+    "difficulty": "hard",
+    "category": "security-safety-and-evaluation",
+    "question": "An assistant acts for many users with one powerful service account. A user retrieves another's records. Fix?",
+    "options": [
+      "Hide record IDs in the prompt",
+      "Add a disclaimer",
+      "Authorise each tool call with the requesting user's identity and scope",
+      "Rotate the service key weekly"
+    ],
+    "answer": 2,
+    "explanation": "Confused deputy: permissions must follow the user."
+  },
+  {
+    "id": 267,
+    "difficulty": "hard",
+    "category": "security-safety-and-evaluation",
+    "question": "A new input guardrail blocks many legitimate medical questions. Best approach?",
+    "options": [
+      "Remove the guardrail",
+      "Measure false positives and negatives on labelled cases and tune by risk tier",
+      "Block more to be safe",
+      "Let users switch it off"
+    ],
+    "answer": 1,
+    "explanation": "Guardrails need evaluation like any classifier."
   }
 ];

@@ -261,6 +261,9 @@ def append(stem):
     sec=readme.split('## Recall cards: CLI',1)[1].split('## Source coverage')[0]
     rows=[[Paragraph(md(c.strip()),S['b']) for c in l.strip().strip('|').split('|')] for l in sec.splitlines() if l.startswith('|') and not l.startswith('|---')]
     story+=[PageBreak(),Paragraph('Recall cards: CLI, limits and production',S['h']),Table(rows,colWidths=[140,230,110],style=[('GRID',(0,0),(-1,-1),.3,'grey'),('BACKGROUND',(0,0),(-1,0),'#e2e8f0'),('VALIGN',(0,0),(-1,-1),'TOP')])]
+    if '## Last-minute memory sheet' in readme:
+        sheet=readme.split('## Last-minute memory sheet',1)[1].split('```')[1].replace('text','',1)
+        story+=[PageBreak(),Paragraph('Last-minute memory sheet (mind map)',S['h'])]+[Paragraph(E(l),S['b']) for l in sheet.strip().splitlines()]
     SimpleDocTemplate('/tmp/_extras.pdf').build(story)
     pdf=ROOT/'docs'/f'{stem}_answers.pdf';w=PdfWriter()
     for f in (pdf,'/tmp/_extras.pdf'):

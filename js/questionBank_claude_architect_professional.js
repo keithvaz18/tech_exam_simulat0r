@@ -1,4 +1,4 @@
-/* CLAUDE CERTIFIED ARCHITECT — PROFESSIONAL (CCAR-P) — 216 professional-level practice MCQs. */
+/* CLAUDE CERTIFIED ARCHITECT — PROFESSIONAL (CCAR-P) — 236 professional-level practice MCQs. */
 const questionBank = [
   {
     "id": 1,
@@ -3053,5 +3053,285 @@ const questionBank = [
     ],
     "answer": 1,
     "explanation": "Reasoning scales with difficulty."
+  },
+  {
+    "id": 217,
+    "difficulty": "hard",
+    "category": "evaluation-testing-and-optimization",
+    "question": "An A/B test of a new prompt shows +3 points resolution after two days, on 200 sessions per arm. The sponsor wants to ship. Best advice?",
+    "options": [
+      "Ship, since the direction is positive",
+      "Run to the pre-planned sample size and check guardrail metrics before deciding",
+      "Keep checking hourly and stop when significance first appears",
+      "Move all traffic to the new prompt and compare with last week"
+    ],
+    "answer": 1,
+    "explanation": "Stopping early or peeking inflates false positives; before/after comparison is confounded."
+  },
+  {
+    "id": 218,
+    "difficulty": "hard",
+    "category": "evaluation-testing-and-optimization",
+    "question": "A test changes the model, the system prompt and the retrieval settings together, and the variant wins. What is the main problem?",
+    "options": [
+      "The gain cannot be attributed, so test changes separately or use a factorial design",
+      "The sample must be smaller",
+      "Offline evaluation makes this irrelevant",
+      "Latency should have been the only metric"
+    ],
+    "answer": 0,
+    "explanation": "Confounded changes hide what helped and what hurt."
+  },
+  {
+    "id": 219,
+    "difficulty": "hard",
+    "category": "evaluation-testing-and-optimization",
+    "question": "Variant B raises task completion but also raises escalations for one customer segment. What should happen?",
+    "options": [
+      "Ship because the primary metric won",
+      "Discard the segment from the analysis",
+      "Average both metrics into one score",
+      "Treat the guardrail regression as blocking for that segment, investigate, and roll out only where safe"
+    ],
+    "answer": 3,
+    "explanation": "Segment harm can be hidden by an aggregate win."
+  },
+  {
+    "id": 220,
+    "difficulty": "hard",
+    "category": "stakeholder-communication-and-lifecycle-management",
+    "question": "A sponsor says 'we want an AI agent for claims'. What should the architect do first?",
+    "options": [
+      "Prototype a multi-agent design to show value",
+      "Choose the model and cloud platform",
+      "Map the current process with users and owners, baseline it, and agree measurable success and constraints",
+      "Ask the sponsor to write the system prompt"
+    ],
+    "answer": 2,
+    "explanation": "Solution choices come after the problem and baseline are known."
+  },
+  {
+    "id": 221,
+    "difficulty": "hard",
+    "category": "stakeholder-communication-and-lifecycle-management",
+    "question": "Operations wants full automation, compliance wants human sign-off on every case. What is the best next step?",
+    "options": [
+      "Follow operations since they fund it",
+      "Run a joint session to define risk tiers, decision rights and recorded trade-offs",
+      "Follow compliance for all cases without discussion",
+      "Build both and let users choose"
+    ],
+    "answer": 1,
+    "explanation": "Discovery surfaces conflicts and resolves them with criteria."
+  },
+  {
+    "id": 222,
+    "difficulty": "hard",
+    "category": "stakeholder-communication-and-lifecycle-management",
+    "question": "Which discovery finding most changes the architecture?",
+    "options": [
+      "Personal data must stay in one region and answers need a two-second response",
+      "The team prefers a dark interface",
+      "The sponsor has seen a competitor demo",
+      "The project has a catchy name"
+    ],
+    "answer": 0,
+    "explanation": "Non-functional constraints drive platform, model and design."
+  },
+  {
+    "id": 223,
+    "difficulty": "hard",
+    "category": "claude-code-configuration-and-workflows",
+    "question": "A team of 30 gets inconsistent Claude Code results because each developer has private instructions and MCP servers. Best fix?",
+    "options": [
+      "Email a recommended personal setup",
+      "Put everything, including tokens, in the repository",
+      "Enforce one identical user-level config by hand",
+      "Commit project CLAUDE.md, rules, Skills, settings and .mcp.json with env-var secrets; keep personal preferences in user scope"
+    ],
+    "answer": 3,
+    "explanation": "Project scope shares conventions; secrets and preferences stay out."
+  },
+  {
+    "id": 224,
+    "difficulty": "hard",
+    "category": "claude-code-configuration-and-workflows",
+    "question": "Security needs a deny rule no developer or repository can override, while teams keep their own conventions. Design?",
+    "options": [
+      "A CLAUDE.md warning in each repository",
+      "A project settings.json deny rule only",
+      "Managed settings for the deny rule, project settings for team conventions",
+      "A pre-commit hook on each laptop"
+    ],
+    "answer": 2,
+    "explanation": "Only the managed layer outranks project and local settings."
+  },
+  {
+    "id": 225,
+    "difficulty": "hard",
+    "category": "developer-productivity-and-operational-management",
+    "question": "Developers use AI mainly for autocomplete, and leadership wants measurable delivery improvement. What should be done first?",
+    "options": [
+      "Give everyone autonomous agents at once",
+      "Pick a specific bottleneck such as test writing or review wait, baseline it, pilot and measure quality and lead time",
+      "Measure lines of code generated",
+      "Require a fixed number of prompts per day"
+    ],
+    "answer": 1,
+    "explanation": "Target a real constraint and measure outcomes, not activity."
+  },
+  {
+    "id": 226,
+    "difficulty": "hard",
+    "category": "developer-productivity-and-operational-management",
+    "question": "AI-assisted changes now arrive faster than reviewers can handle and escaped defects rise. Best change?",
+    "options": [
+      "Keep changes small, add automated tests and an independent AI pre-review, and retain human approval",
+      "Drop human review",
+      "Let the authoring session approve itself",
+      "Ban AI assistance"
+    ],
+    "answer": 0,
+    "explanation": "Improve the constrained stage without removing accountability."
+  },
+  {
+    "id": 227,
+    "difficulty": "hard",
+    "category": "developer-productivity-and-operational-management",
+    "question": "After a release, p95 latency and cost doubled while quality held. What should be checked first?",
+    "options": [
+      "The model provider's marketing page",
+      "Temperature",
+      "The user interface framework",
+      "Token usage and cache-read ratio by prompt version, to find a broken prefix or longer context"
+    ],
+    "answer": 3,
+    "explanation": "Segmented telemetry points to the change."
+  },
+  {
+    "id": 228,
+    "difficulty": "hard",
+    "category": "developer-productivity-and-operational-management",
+    "question": "Failures occur only for long documents and appear as parse errors. Most likely first check?",
+    "options": [
+      "The JSON library version",
+      "The API key",
+      "stop_reason and output tokens against max_tokens",
+      "The system prompt's tone"
+    ],
+    "answer": 2,
+    "explanation": "Truncation often surfaces as a parsing error."
+  },
+  {
+    "id": 229,
+    "difficulty": "hard",
+    "category": "integration",
+    "question": "Several agent applications from different teams must use the same internal ticketing and search capabilities. Which integration?",
+    "options": [
+      "Copy the API code into each application",
+      "An MCP server exposing them with per-user authorisation",
+      "A shared CLI that each agent runs with admin credentials",
+      "Paste the API documentation into every system prompt"
+    ],
+    "answer": 1,
+    "explanation": "Reuse across clients favours a standard protocol with governed access."
+  },
+  {
+    "id": 230,
+    "difficulty": "hard",
+    "category": "integration",
+    "question": "One service makes a single, fixed, deterministic call to an internal API before prompting Claude. Best mechanism?",
+    "options": [
+      "Call the API directly in application code and pass the result in",
+      "Build an MCP server and let the model decide to call it",
+      "Add an agent-to-agent layer",
+      "Have Claude browse the API documentation"
+    ],
+    "answer": 0,
+    "explanation": "No model decision is needed, so avoid protocol and tool overhead."
+  },
+  {
+    "id": 231,
+    "difficulty": "hard",
+    "category": "solution-design-and-architecture",
+    "question": "Finance wants cost reduction; the pilot mainly shortens customer waiting time. How should value be framed?",
+    "options": [
+      "Report token cost only",
+      "Claim headcount savings from latency",
+      "Present model benchmarks",
+      "State the SLA gain and its measured effect on cost or retention, without claiming savings not shown"
+    ],
+    "answer": 3,
+    "explanation": "Tie benefits to the pillar with evidence."
+  },
+  {
+    "id": 232,
+    "difficulty": "hard",
+    "category": "tool-design-and-mcp-integration",
+    "question": "An agent has 45 tools, many unused, and picks the wrong one. Best first action?",
+    "options": [
+      "Add longer descriptions to all 45",
+      "Use a larger model",
+      "Audit usage, remove or scope tools by role, and load rare ones on demand",
+      "Force a tool call every turn"
+    ],
+    "answer": 2,
+    "explanation": "Reduce the choice set before adding compensations."
+  },
+  {
+    "id": 233,
+    "difficulty": "hard",
+    "category": "evaluation-testing-and-optimization",
+    "question": "Extended thinking raises accuracy from 93% to 94% but doubles latency; the target is 92% within two seconds, which only the faster setup meets. Decision?",
+    "options": [
+      "Use thinking because accuracy is higher",
+      "Use the faster configuration and document the trade-off",
+      "Use thinking and hide the delay",
+      "Run both on every request"
+    ],
+    "answer": 1,
+    "explanation": "Choose the option meeting all stated targets."
+  },
+  {
+    "id": 234,
+    "difficulty": "hard",
+    "category": "evaluation-testing-and-optimization",
+    "question": "An eval set built from happy-path demos scores 98%, yet production users report failures. Fix?",
+    "options": [
+      "Sample real traffic, add edge, adversarial and past-failure cases, and keep a held-out set",
+      "Add more demo cases",
+      "Raise the pass threshold",
+      "Let the model generate and grade all cases unchecked"
+    ],
+    "answer": 0,
+    "explanation": "The set must represent production."
+  },
+  {
+    "id": 235,
+    "difficulty": "hard",
+    "category": "evaluation-testing-and-optimization",
+    "question": "A 30k-token policy prefix is resent with each request at high frequency. Best cost lever without quality loss?",
+    "options": [
+      "Summarise the policy into 500 words",
+      "Move the question before the policy",
+      "Lower max_tokens",
+      "Put it first with a cache breakpoint and keep variable content after it"
+    ],
+    "answer": 3,
+    "explanation": "Caching keeps full content while cutting repeated input cost."
+  },
+  {
+    "id": 236,
+    "difficulty": "hard",
+    "category": "governance-safety-and-risk-management",
+    "question": "An agent can read inbound email and send messages with customer data. Which risk control matters most?",
+    "options": [
+      "Tell the model to ignore malicious mail",
+      "Lower temperature",
+      "Separate untrusted reading from sending, and require approval or an allowlist for recipients",
+      "Log messages and review monthly"
+    ],
+    "answer": 2,
+    "explanation": "Untrusted input plus private data plus an outbound channel enables exfiltration."
   }
 ];
